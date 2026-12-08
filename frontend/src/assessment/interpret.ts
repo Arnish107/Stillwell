@@ -26,11 +26,7 @@ export const HEADLINE: Record<Classification, string> = {
   comparison_class: 'Closer to the comparison training group.',
 }
 
-export const BASIS_LABEL: Record<Basis, string> = {
-  drawing: 'Based on your drawing',
-  voice: 'Based on your voice recording',
-  both: 'Based on your voice recording and your drawing',
-}
+export const RESULT_LABEL = 'Experimental assessment result'
 
 export function meaning(p: Primary): string {
   const found = p.classification === 'parkinson_associated'
@@ -52,5 +48,9 @@ export const LIMITS = [
   'It learned from a small research dataset. Lighting, paper, pencil and equipment differ at home and can change the output.',
 ]
 
-/** Shown whenever a voice recording was submitted. Evidence: experiments/voice-retraining/REPORT.md, section 6. */
-export const VOICE_NOTE = 'The voice model has not been validated on outside recordings: in a test on 81 short telephone recordings it did no better than guessing.'
+/** One plain sentence on what the saved fusion weights rely on. The numbers and the evidence are on the Research page. */
+export const CONFIG_NOTE: Record<Basis, string> = {
+  drawing: 'The current model configuration relies on drawing classification, so a voice recording does not change the result.',
+  voice: 'The current model configuration relies on voice classification. The voice model has not been validated on outside recordings.',
+  both: 'The current model configuration combines voice and drawing classification. The voice model has not been validated on outside recordings.',
+}

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Download, Printer } from 'lucide-react'
-import { BASIS_LABEL, HEADLINE, LIMITS, meaning, nextStep, primaryResult, VOICE_NOTE } from './interpret'
+import { CONFIG_NOTE, HEADLINE, LIMITS, meaning, nextStep, primaryResult, RESULT_LABEL } from './interpret'
 import { buildSummary } from './summary'
 import { useAssessment } from './state'
 import type { StepProps } from './AssessmentPage'
@@ -37,7 +37,7 @@ export default function Results({ go }: StepProps) {
 
   return (
     <div>
-      <p className="label">Assessment result, {date.toLocaleDateString(undefined, { dateStyle: 'long' })}</p>
+      <p className="label">{date.toLocaleDateString(undefined, { dateStyle: 'long' })}</p>
 
       <div className="grid-12 mt-5 border-t-2 border-ink pb-10 pt-8">
         <div className="lg:col-span-9">
@@ -45,7 +45,7 @@ export default function Results({ go }: StepProps) {
             {p ? HEADLINE[p.classification] : 'No assessment result.'}
           </h1>
           {p
-            ? <p className="mt-6 inline-block border border-ink px-3 py-1.5 font-mono text-[.85rem]" data-testid="basis">{BASIS_LABEL[p.basis]}</p>
+            ? <p className="mt-6 inline-block border border-ink px-3 py-1.5 font-mono text-[.85rem]" data-testid="result-label">{RESULT_LABEL}</p>
             : <p className="lede mt-6">{a.errors.wave ? a.errors.wave.message : 'The current version bases its result on a drawing, and no drawing was analyzed.'}</p>}
         </div>
         <p className="self-end lg:col-span-3 lg:text-right"><strong>This is not a diagnosis.</strong><span className="block text-soft">It is the output of an experimental research tool.</span></p>
@@ -55,8 +55,7 @@ export default function Results({ go }: StepProps) {
         <>
           <Block title="What it means">
             <p className="text-xl leading-snug">{meaning(p)}</p>
-            {a.voice && p.basis === 'drawing' && <p className="border-l-2 border-[var(--warn-border)] pl-4">Your voice recording did not influence this result. {VOICE_NOTE}</p>}
-            {a.voice && p.basis !== 'drawing' && <p className="border-l-2 border-[var(--warn-border)] pl-4">{VOICE_NOTE}</p>}
+            <p className="border-l-2 border-[var(--warn-border)] pl-4" data-testid="config-note">{CONFIG_NOTE[p.basis]}</p>
             {a.errors.voice && <p>Your voice recording could not be analyzed: {a.errors.voice.message}</p>}
           </Block>
           <Block title="How sure it is">
@@ -68,7 +67,7 @@ export default function Results({ go }: StepProps) {
       ) : (
         <Block title="What to do now">
           <p>Add a drawing to get a result, or try again with a clearer photograph.</p>
-          {a.voice && <p>Your voice recording was processed, but it does not produce a result on its own. {VOICE_NOTE}</p>}
+          {a.voice && <p data-testid="config-note">{CONFIG_NOTE.drawing}</p>}
           {a.errors.voice && <p>Your voice recording could not be analyzed: {a.errors.voice.message}</p>}
           <p>If you have symptoms that concern you, please speak with a healthcare professional.</p>
           <p><button type="button" className="btn btn-lg no-print" onClick={() => go('drawing')}>Add a drawing</button></p>

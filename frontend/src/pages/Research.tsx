@@ -91,7 +91,7 @@ export default function Research() {
           </>
         ) : <p className="text-soft" role="status">Loading the fusion details…</p>}
         <p>The combined score is not a probability, not a diagnosis and not a measure of severity. This project does not claim that combining the two improves accuracy.</p>
-        <p>The result page shows <strong>one</strong> result, labelled with the inputs that actually influenced it. The separate voice and drawing outputs are still computed and returned by the analysis service for testing and research.</p>
+        <p>The result page shows <strong>one</strong> result, marked as experimental, with one sentence on which classification the current configuration relies on. The separate voice and drawing outputs are still computed and returned by the analysis service for testing and research.</p>
       </Rail>
 
       <section data-section className="wrap grid-12 scroll-mt-6 border-t border-ink py-12 md:py-16" aria-labelledby="evaluation">

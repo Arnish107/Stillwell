@@ -9,17 +9,21 @@ A research instrument written up as an editorial publication. Large grotesque he
 Older adults and people with tremor, low vision, reduced dexterity or cognitive difficulty; also parents, teachers and science-fair judges.
 
 ## Colour (CSS variables in `frontend/src/styles.css`)
+Green and beige, requested by the owner after the first blue version.
+
 | Token | Hex | Use | Contrast on `--paper` |
 |---|---|---|---|
-| `--paper` | `#F7F9FC` | page | n/a |
-| `--warm` | `#FAF8F4` | one warm band | n/a |
-| `--blue-soft` | `#DBE7FB` | invitation band, selection | n/a |
-| `--ink` | `#0D1A33` | text | 16.4:1 |
-| `--ink-soft` | `#43506B` | secondary text | 7.7:1 |
-| `--accent` | `#1D4FB2` | actions, links, selected words | 7.0:1 |
-| `--control-border` | `#56647F` | control outlines | 5.7:1 |
-| `--rule` | `#C5D3E8` | decorative hairlines | n/a |
+| `--paper` | `#F5F0E4` | beige page | n/a |
+| `--warm` | `#FBF8F0` | one lighter band | n/a |
+| `--accent-soft` | `#DBE5D0` | invitation band, selection | n/a |
+| `--ink` | `#18271D` | text | 13.7:1 |
+| `--ink-soft` | `#48564A` | secondary text | 6.8:1 |
+| `--accent` | `#2F6043` | actions, links, selected words | 6.4:1 |
+| `--control-border` | `#606A55` | control outlines | 5.0:1 |
+| `--rule` | `#D4CAB2` | decorative hairlines | n/a |
 | warning | `#FBF1DC` / `#4E3300` | real warnings only | n/a |
+
+The drawing examples stay blue (`#1F4FD1`) because participants must draw in blue.
 
 No gradients, glow, glass or shadows.
 
@@ -41,7 +45,7 @@ Hero, understanding Parkinson's, the two signals, the seven-stage assessment exp
 Scrolling is native: nothing is pinned or hijacked. Everything is rendered complete first, so with reduced motion, or if the animation library fails, the page is static and readable.
 
 ## Results
-One result: the final output of the existing pipeline, labelled with what influenced it (currently "Based on your drawing"), what it means, how sure it is, what to do next, resources and restart. Voice alone gives "No assessment result" because the saved voice weight is 0. Scores, weights and methods are on the Research page. The server still returns both independent outputs.
+One result: the final output of the existing pipeline, labelled "Experimental assessment result", with one sentence saying the current configuration relies on drawing classification, what it means, how sure it is, what to do next, resources and restart. Voice alone gives "No assessment result" because the saved voice weight is 0. Scores, weights and methods are on the Research page. The server still returns both independent outputs.
 
 ## Reference drawing
 One continuous blue (`#1f4fd1`) line on white sweeping back and forth in rounded passes, matching the training task. It is an original illustration, not a patient's drawing.

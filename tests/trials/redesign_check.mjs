@@ -135,9 +135,10 @@ async function checkResult(page, data, label, basis) {
   const expected = basis === null ? 'No assessment result.'
     : source.classification === 'parkinson_associated' ? "Closer to the Parkinson's-associated training group." : 'Closer to the comparison training group.'
   check(`${label}: headline matches the server output`, heading === expected, `${heading} / ${expected}`)
-  if (basis) check(`${label}: labelled "${basis}"`, (await page.getByTestId('basis').textContent()) === basis)
+  if (basis) check(`${label}: labelled experimental`, (await page.getByTestId('result-label').textContent()) === 'Experimental assessment result')
+  if (basis) check(`${label}: says it relies on the drawing`, (await page.getByTestId('config-note').textContent()).includes('relies on drawing classification'))
   const body = await page.locator('main').innerText()
-  check(`${label}: no score tables or weights`, !/\b0\.\d{4}\b|Combined score|% from the|Research details/.test(body))
+  check(`${label}: no score tables or weights`, !/\b0\.\d+\b|\d ?%|Combined score|[Ww]eight|81 short|Research details|Based on your/.test(body))
 }
 
 async function flows(browser, engine, view) {
@@ -179,11 +180,10 @@ async function flows(browser, engine, view) {
     check(`${label}: result within 30 s`, seconds < 30, seconds.toFixed(1))
     check(`${label}: both inputs analyzed`, data.voice && data.wave && data.fused, JSON.stringify(data.errors))
     await checkResult(page, data, `${label} voice+drawing`, 'Based on your drawing')
-    check(`${label}: voice caveat shown`, await page.getByText('did not influence this result').isVisible())
     check(`${label}: no sideways scroll on result`, (await overflow(page)) <= 0)
     const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download summary' }).click()])
     const text = fs.readFileSync(await dl.path(), 'utf8')
-    check(`${label}: summary has the one result`, text.includes('ASSESSMENT RESULT') && text.includes('Based on your drawing') && !text.includes('Raw model output'))
+    check(`${label}: summary has the one result`, text.includes('EXPERIMENTAL ASSESSMENT RESULT') && text.includes('relies on drawing classification') && !text.includes('81 short') && !text.includes('Raw model output'))
     await page.getByRole('button', { name: 'Start a new assessment' }).click()
     await page.getByRole('heading', { name: 'Before you begin' }).waitFor()
     check(`${label}: restart returns to the start`, true)
