@@ -60,7 +60,7 @@ function Inner() {
   const progressSteps = STEPS.slice(0, 4)
 
   return (
-    <div className="wrap-narrow pb-24 pt-8 md:pt-12">
+    <div className="wrap pb-24 pt-8 md:pt-14">
       {(offline || health?.status === 'loading') && (
         <div className="notice mb-8" role="status">
           <p className="font-semibold">{offline ? 'The assessment service is not reachable yet.' : 'The assessment service is starting.'}</p>
@@ -72,18 +72,21 @@ function Inner() {
         </div>
       )}
 
+      <div className={idx < 4 ? 'grid-12 items-start' : ''}>
       {idx < 4 && (
-        <nav aria-label="Progress" className="mb-8">
-          <ol className="flex list-none flex-wrap gap-x-6 gap-y-1 p-0 text-[.95rem]">
+        <nav aria-label="Progress" className="lg:sticky lg:top-8 lg:col-span-3">
+          <ol className="m-0 grid list-none grid-cols-4 p-0 lg:grid-cols-1">
             {progressSteps.map((s, i) => (
-              <li key={s} aria-current={s === step ? 'step' : undefined} className={s === step ? 'border-b-2 border-accent font-semibold' : i < idx ? 'text-ink' : 'text-soft'}>
-                <span className="mr-1">{i + 1}.</span>{LABELS[s]}{i < idx ? <span className="sr-only"> (done)</span> : null}
+              <li key={s} aria-current={s === step ? 'step' : undefined}
+                className={`flex flex-col gap-1 border-t-2 py-2 pr-2 text-[.9rem] leading-tight lg:min-h-16 lg:flex-row lg:gap-4 lg:border-t lg:py-4 lg:text-base ${s === step ? 'border-accent text-ink' : 'border-rule text-soft'}`}>
+                <span className={`font-mono text-[.75rem] lg:pt-1 ${s === step ? 'text-accent' : ''}`}>{String(i + 1).padStart(2, '0')}</span>
+                <span className={s === step ? 'font-bold' : ''}>{LABELS[s]}{i < idx ? <span className="sr-only"> (done)</span> : null}</span>
               </li>
             ))}
           </ol>
         </nav>
       )}
-
+      <div className={idx < 4 ? 'min-w-0 lg:col-span-8 lg:col-start-5' : 'mx-auto max-w-[68rem]'}>
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={step}
@@ -100,6 +103,8 @@ function Inner() {
           {step === 'results' && <Results {...props} />}
         </motion.div>
       </AnimatePresence>
+      </div>
+      </div>
     </div>
   )
 }

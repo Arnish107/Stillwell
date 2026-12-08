@@ -44,21 +44,21 @@ export default function Symptoms() {
         </Caution>
       </div>
       {SIGNS.map((g) => (
-        <section key={g.group} className="wrap rule-top mt-10 grid gap-6 py-10 md:grid-cols-[1fr_2fr] md:gap-12">
-          <h2>{g.group}</h2>
-          <dl className="measure">
+        <section key={g.group} data-section className="wrap grid-12 scroll-mt-6 border-t border-ink py-12 md:py-16">
+          <h2 className="lg:col-span-4">{g.group}</h2>
+          <dl className="measure lg:col-span-7 lg:col-start-6">
             {g.items.map(([t, d]) => (
               <div key={t} className="border-t border-rule py-5 first:border-t-0 first:pt-0">
-                <dt className="font-serif text-xl">{t}</dt>
+                <dt className="text-2xl font-medium tracking-[-0.015em]">{t}</dt>
                 <dd className="mt-1 text-soft">{d}</dd>
               </div>
             ))}
           </dl>
         </section>
       ))}
-      <section className="wrap rule-top mt-10 grid gap-6 py-10 md:grid-cols-[1fr_2fr] md:gap-12">
-        <h2>When to see a doctor</h2>
-        <div className="prose measure">
+      <section data-section className="wrap grid-12 scroll-mt-6 border-t border-ink py-12 md:py-16">
+        <h2 className="lg:col-span-4">When to see a doctor</h2>
+        <div className="prose measure lg:col-span-7 lg:col-start-6">
           <p>
             Make an appointment with your primary care doctor if you notice a persistent change that worries you, particularly
             tremor at rest, new slowness or stiffness, or a lasting change in handwriting, voice or walking. Say what you have

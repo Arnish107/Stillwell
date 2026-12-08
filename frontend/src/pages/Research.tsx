@@ -91,11 +91,12 @@ export default function Research() {
           </>
         ) : <p className="text-soft" role="status">Loading the fusion details…</p>}
         <p>The combined score is not a probability, not a diagnosis and not a measure of severity. This project does not claim that combining the two improves accuracy.</p>
+        <p>The result page shows <strong>one</strong> result, labelled with the inputs that actually influenced it. The separate voice and drawing outputs are still computed and returned by the analysis service for testing and research.</p>
       </Rail>
 
-      <section className="wrap rule-top grid gap-6 py-10 md:grid-cols-[1fr_2fr] md:gap-12 md:py-14" aria-labelledby="evaluation">
-        <h2 id="evaluation" className="md:sticky md:top-6 md:self-start">Results actually measured</h2>
-        <div className="measure space-y-8">
+      <section data-section className="wrap grid-12 scroll-mt-6 border-t border-ink py-12 md:py-16" aria-labelledby="evaluation">
+        <h2 id="evaluation" className="lg:sticky lg:top-8 lg:col-span-4 lg:self-start">Results actually measured</h2>
+        <div className="min-w-0 space-y-8 lg:col-span-7 lg:col-start-6">
           {!loaded && <p role="status" className="text-soft">Loading the recorded evaluation…</p>}
           {loaded && !info?.available && <p className="notice notice-warn">The assessment service is not reachable right now, so the recorded numbers cannot be shown. They are also in MODEL-EVALUATION.md in the project files.</p>}
 
@@ -164,7 +165,7 @@ export default function Research() {
           <li><strong>One 0.2-second window.</strong> The voice measurements come from the steadiest 0.2 seconds the software can find, whereas the training measurements came from clinical software on longer recordings. The two are not guaranteed to be comparable.</li>
           <li><strong>Choosing the steadiest window may hide the signal.</strong> Selecting the stretch with the lowest jitter and shimmer could suppress some of the very irregularity this project is trying to measure. The method is used as supplied; its clinical validity has not been tested.</li>
           <li><strong>Recording conditions.</strong> Training recordings came from clinical equipment. Phones and laptops add noise, filtering and compression, and the browser&apos;s recording is compressed again when converted to MP3.</li>
-          <li><strong>Unusual measurements.</strong> When a voice measurement lies more than three standard deviations from the training data, the results page says so. The model still produces an answer, so treat those answers with extra caution.</li>
+          <li><strong>Unusual measurements.</strong> When a voice measurement lies more than three standard deviations from the training data, the analysis service flags it. The model still produces an answer, so treat those answers with extra caution. The result page does not list these flags, because the voice model does not count toward the result.</li>
           <li><strong>Drawing conditions.</strong> Lighting, shadows, camera angle and the colour of the paper and pencil all change the picture. The model also gives a confident answer for any line drawing, even one that is not a wave.</li>
         </ul>
       </Rail>

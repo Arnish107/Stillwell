@@ -48,19 +48,22 @@ export default function Resources() {
         title="Where to find reliable help"
         lede="Established organizations that offer information, helplines, support groups and ways to find a specialist. No account is needed to use this page."
       />
-      <div className="wrap">
-        <div role="group" aria-label="Filter resources by category" className="flex flex-wrap gap-2 border-t border-rule pt-6">
+      <div className="wrap grid-12 border-t border-ink pb-20 pt-8">
+        <div className="lg:sticky lg:top-8 lg:col-span-3 lg:self-start">
+        <div role="group" aria-label="Filter resources by category" className="flex flex-wrap gap-2 lg:flex-col lg:gap-0 lg:[&>button]:-mt-px">
           {CATS.map(([k, label]) => (
             <button key={k} type="button" className="chip" aria-pressed={cat === k} onClick={() => setCat(k)}>{label}</button>
           ))}
         </div>
-        <p className="mt-4 text-soft" role="status">{shown.length} {shown.length === 1 ? 'resource' : 'resources'} shown</p>
-        <ul className="mt-4 list-none p-0">
+        <p className="label mt-4" role="status">{shown.length} {shown.length === 1 ? 'resource' : 'resources'} shown</p>
+        </div>
+        <div className="min-w-0 lg:col-span-8 lg:col-start-5">
+        <ul className="m-0 list-none p-0">
           {shown.map((i) => (
-            <li key={i.url + i.title} className="grid gap-2 border-t border-rule py-6 md:grid-cols-[1fr_2fr] md:gap-12">
-              <p className="eyebrow">{i.org}</p>
+            <li key={i.url + i.title} className="grid gap-2 border-b border-rule py-6 first:pt-0 md:grid-cols-[13rem_1fr] md:gap-8">
+              <p className="label md:pt-2">{i.org}</p>
               <div className="measure">
-                <h2 className="text-[1.35rem]">
+                <h2 className="text-[1.6rem] leading-tight tracking-[-0.02em]">
                   <a href={i.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-baseline gap-2">
                     {i.title}<ExternalLink size={16} aria-hidden className="translate-y-px" /><span className="sr-only"> (opens in a new tab)</span>
                   </a>
@@ -71,10 +74,11 @@ export default function Resources() {
             </li>
           ))}
         </ul>
-        <p className="measure mt-8 border-t border-rule pt-6 text-soft">
+        <p className="measure mt-8 text-soft">
           Stillwell is not affiliated with, endorsed by, or reviewed by any of these organizations. Details can change, so check each
           site for current information. If you are in an emergency, contact your local emergency number.
         </p>
+        </div>
       </div>
     </>
   )

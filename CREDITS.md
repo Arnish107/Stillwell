@@ -8,13 +8,13 @@
 The voice model, drawing model, feature extraction and fusion are ported from `parkinson-s-fusion (7).ipynb`, supplied by the project owner. It is kept unmodified in `reference/`.
 
 ## Software (all permissive or open licences)
-Praat (Paul Boersma, David Weenink; GPL) accessed through **praat-parselmouth** (Yannick Jadoul; GPL-3.0 package, which matters if you redistribute a combined work). TensorFlow and Keras (Apache-2.0). scikit-learn, NumPy, pandas, SciPy (BSD). FastAPI, Starlette, Uvicorn (MIT/BSD). Pillow (HPND). **PyMuPDF (AGPL-3.0 / commercial)**: the AGPL requires source availability for network services you modify and offer to users; the project source is open here, but check this before any non-research use. FFmpeg (LGPL/GPL, used as an external program). React, React Router, Vite, Tailwind CSS (MIT). **Motion** (MIT) for the few animations. lucide-react (ISC). Fonts: Newsreader and Source Sans 3 (SIL OFL 1.1) via Fontsource.
+Praat (Paul Boersma, David Weenink; GPL) accessed through **praat-parselmouth** (Yannick Jadoul; GPL-3.0 package, which matters if you redistribute a combined work). TensorFlow and Keras (Apache-2.0). scikit-learn, NumPy, pandas, SciPy (BSD). FastAPI, Starlette, Uvicorn (MIT/BSD). Pillow (HPND). **PyMuPDF (AGPL-3.0 / commercial)**: the AGPL requires source availability for network services you modify and offer to users; the project source is open here, but check this before any non-research use. FFmpeg (LGPL/GPL, used as an external program). React, React Router, Vite, Tailwind CSS (MIT). **GSAP** with ScrollTrigger (GreenSock's standard "no charge" licence, not an open-source licence: read it before any commercial use) and **Motion** (MIT) for animation. lucide-react (ISC). Fonts (both SIL OFL 1.1, self-hosted): **Apfel Grotezk** by Collletttivo, from https://github.com/collletttivo/apfel-grotezk (licence in `frontend/src/assets/fonts/`), and **Geist Mono** via Fontsource.
 
-## UI libraries consulted
-componentry.dev, gsap.com, skiper-ui.com and reactbits.dev were **not** used: their licences and documentation were not reviewed, and no code from them is in this project. Only Motion's public API was used. All components and SVG graphics are original to this project.
+## Design references
+webworkscollective.com (the owner's own site), amphi-forum.org and zamp.ai were viewed as references for typography, composition and motion. No code, text or artwork was copied from them. No component libraries were used; all components and SVG graphics are original to this project.
 
 ## Imagery
-No photographs. All illustrations are original line drawings (`frontend/src/components/Graphics.tsx`). They illustrate tasks and are not patient data.
+No photographs. All illustrations are original SVG (`frontend/src/components/Graphics.tsx` and `frontend/src/home/`). They illustrate tasks and are not patient data.
 
 ## Medical resource links
 Links point to Parkinson's Foundation, The Michael J. Fox Foundation, APDA, NINDS, NIA, WHO, Parkinson's UK, and ClinicalTrials.gov. Stillwell is not affiliated with or endorsed by any of them. Pages and helpline numbers were checked on 2026-12-01.

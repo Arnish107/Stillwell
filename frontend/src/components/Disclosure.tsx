@@ -9,7 +9,7 @@ export function Disclosure({ summary, children, defaultOpen = false }: { summary
   return (
     <div className="border-y border-rule">
       <button type="button" className="flex min-h-12 w-full items-center gap-3 py-3 text-left font-semibold text-ink" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
-        <span aria-hidden className="grid h-7 w-7 flex-none place-items-center rounded-full border-[1.5px] border-current leading-none">{open ? '−' : '+'}</span>
+        <span aria-hidden className="grid h-7 w-7 flex-none place-items-center border font-mono border-current leading-none">{open ? '−' : '+'}</span>
         {summary}
       </button>
       <AnimatePresence initial={false}>

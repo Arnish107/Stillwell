@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { describeFusion } from '../lib/fusion'
 import { useAssessment } from './state'
 import type { StepProps } from './AssessmentPage'
 
@@ -7,14 +6,16 @@ export default function Intro({ go }: StepProps) {
   const { consent, setConsent, fusion } = useAssessment()
   return (
     <div>
-      <h1 id="step-heading" tabIndex={-1} className="text-[clamp(2rem,4vw+0.5rem,2.9rem)] outline-none">Before you begin</h1>
+      <h1 id="step-heading" tabIndex={-1} className="step-title outline-none">Before you begin</h1>
       <p className="lede mt-5">This is an experimental research tool. Please read what it does and does not do.</p>
 
       <div className="prose mt-8">
         <h2 className="!mt-0 text-2xl">What it looks at</h2>
         <p>
-          Two separate things: how steady your voice is when you hold an &ldquo;ahhh&rdquo;, and the pattern of a wave you draw by hand. Each is analyzed by its own model.
-          If you complete both, you also get {describeFusion(fusion)}. You can complete just one if you prefer, but then there is no combined output.
+          Two things: how steady your voice is when you hold an &ldquo;ahhh&rdquo;, and the pattern of a wave you draw by hand. Each is analyzed by its own model, and you see <strong>one result</strong>.
+          {fusion?.voice_weight === 0
+            ? ' In this version that result is based on the drawing: the voice recording is analyzed for research but does not change it.'
+            : ' You can complete just one of the two if you prefer.'}
         </p>
         <p>For the drawing you will need <strong>plain white paper and a blue colored pencil or blue crayon</strong>, and a phone camera or scanner.</p>
 
@@ -44,7 +45,7 @@ export default function Intro({ go }: StepProps) {
 
       <div className="mt-8 flex flex-wrap items-center gap-4">
         <button type="button" className="btn btn-lg" disabled={!consent} aria-disabled={!consent} onClick={() => consent && go('voice')}>Continue to voice assessment</button>
-        <button type="button" className="text-link underline" disabled={!consent} onClick={() => consent && go('drawing')}>Skip to the drawing instead</button>
+        <button type="button" className="text-link text-accent underline disabled:opacity-50" disabled={!consent} onClick={() => consent && go('drawing')}>Skip to the drawing instead</button>
       </div>
       {!consent && <p className="mt-3 text-soft">Tick the box above to continue.</p>}
     </div>
