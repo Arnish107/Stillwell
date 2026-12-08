@@ -2,6 +2,18 @@
 
 Run 2026-12-06/07 on Windows 11 (Python 3.14.4, Node 24, TensorFlow 2.22, Microsoft Edge/Chromium driven by Playwright), then in Docker (Debian, Python 3.12, TensorFlow 2.20) and on a Vercel preview. Everything listed as passing was actually run. Section 10 lists what was **not** tested. The version 1 report is preserved in `backups/v1/TEST-REPORT.md`.
 
+## 0a. Version 5: green and beige, simpler result page, production
+
+Frontend only; section 0 describes version 4.
+
+| Check | Observed |
+|---|---|
+| Typecheck, lint, build | clean |
+| Backend tests; backend and model file hashes | 42 passed; unchanged |
+| Browser checks, Chrome and Playwright WebKit | 244 of 244 passed |
+| `stillwell:v5` | predictions identical to the v3 container; 41 of 41 API trials, mean 3.1 s; Trivy 74 Critical/High, 0 fixable |
+| Production `https://stillwell-ten.vercel.app` (public) | JS and CSS match the tested build; three MP3 + PNG pairs give the same voice, drawing and combined scores as before (8.1 to 9.6 s); drawing-to-result run in Chrome and WebKit with no console errors |
+
 ## 0. Version 4: visual redesign (frontend only)
 
 Sections 1 to 10 below describe version 3. The server code, models and fusion file are unchanged (16 files, identical SHA-256 before and after).
