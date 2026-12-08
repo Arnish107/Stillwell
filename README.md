@@ -16,11 +16,11 @@ An experimental, research-only web app built around the supplied notebook `parki
 | Voice model | logistic regression, 13 features, **C = 0.03** (the notebook's recorded value), trained once. 7-person test set: accuracy 73.8% (one recording above the always-"Parkinson's" baseline of 71.4%), balanced accuracy 79.2%. Leave-people-out over all 32 people: accuracy 70.6% (the baseline there is 75.4%), balanced accuracy 71.6% |
 | Drawing model | MobileNetV2, 94.8% on its 174-image test split; 28% of test drawings have a near-identical training image; no person ids exist, so no person-level test is possible |
 | Combined output | 95.6% on a **simulated** paired test, identical to the drawing alone (**+0.00 points**: fusion was not shown to improve accuracy). Not a test on paired data from the same people |
-| Frontend (React, TypeScript, Vite, Tailwind), 9 pages | typecheck, lint, build clean; 0 axe violations on every page and assessment step |
-| End-to-end time (10 timed requests each) | mean 2.7 s locally (max 3.0), 3.0 s in the container (max 3.4), 6.6 s on Vercel (max 7.7); target 30 s met in every trial. Details: `SCIENCE-FAIR/PROCESSING-TIMES.md` |
-| Real tests | `SCIENCE-FAIR/APP-TRIALS.csv`: every trial with expected vs observed behaviour; browser trials in Edge and Chrome only |
-| Docker | `stillwell:v3` built, verified and scanned; `v2.1`, `v2` and `v1` kept |
-| Vercel | protected preview of v3: https://stillwell-66m1a9wvq-webworkscollective887-6611s-projects.vercel.app |
+| Frontend (React, TypeScript, Vite, Tailwind), 9 pages | redesigned in version 4 (see [DESIGN-BRIEF.md](DESIGN-BRIEF.md)); one result page; typecheck, lint, build clean; 0 axe violations in the Chrome run |
+| End-to-end time (10 timed requests each) | version 4: mean 3.0 s in the container (max 3.4), 8.9 s on Vercel (max 10.7); target 30 s met in every trial |
+| Real tests | version 4: Chrome and Playwright WebKit on Windows (section 0 of [TEST-REPORT.md](TEST-REPORT.md)); no physical phone or real Safari |
+| Docker | `stillwell:v4` built, verified and scanned; `v3`, `v2.1`, `v2` and `v1` kept |
+| Vercel | protected preview of v4: https://stillwell-icvh2zqn9-webworkscollective887-6611s-projects.vercel.app |
 
 ## What changed from version 1
 
@@ -38,7 +38,7 @@ Front-end development with hot reload: `cd frontend; npm run dev` (proxies `/api
 ## Tests and checks
 
 ```powershell
-.\.venv\Scripts\python -m pytest tests -q          # 40 backend tests incl. notebook parity
+.\.venv\Scripts\python -m pytest tests -q          # 42 backend tests incl. notebook parity
 cd frontend ; npm run typecheck ; npm run lint ; npm run build
 ```
 Results, browser testing, accessibility, timings and what was NOT tested are in [TEST-REPORT.md](TEST-REPORT.md).
@@ -61,8 +61,8 @@ $env:KAGGLE_USERNAME = "<your username>" ; $env:KAGGLE_KEY = "<a NEW key>"
 
 ## Deployment
 
-- **Docker:** `docker build -t stillwell:v3 .` then `docker run --read-only --tmpfs /tmp:rw,size=256m,uid=1000 --cap-drop ALL --security-opt no-new-privileges --memory 2g -p 7860:7860 stillwell:v3` (tested).
-- **Vercel:** a protected preview on the Beta container runtime (free Hobby plan): `https://stillwell-66m1a9wvq-webworkscollective887-6611s-projects.vercel.app` (sign in to the owner's Vercel account to open it; unauthenticated requests are redirected to login). Verified through the live URL: model v3.0.0 (C = 0.03, voice weight 0.0) loads, all three outputs return, a 5 MB upload is refused (413), analysis takes a mean of 6.6 s (max 7.7 s over 10 requests), and after four minutes idle the container needs 12.6-14.0 s to load the models (3 trials; `SCIENCE-FAIR/PROCESSING-TIMES.md`). Request bodies over **4.5 MB are refused by the platform**, so uploads are limited to 4 MB and the browser shrinks oversized photos before sending. `Dockerfile.vercel` is a copy of `Dockerfile` that selects the container runtime (keep them in sync). Redeploy with `vercel deploy`; do **not** use `--prod` without also protecting production. Earlier previews were left in place. The current preview adds the "not validated on outside recordings" voice note; the timings above were measured on the preview before it (same models and server code).
+- **Docker:** `docker build -t stillwell:v4 .` then `docker run --read-only --tmpfs /tmp:rw,size=256m,uid=1000 --cap-drop ALL --security-opt no-new-privileges --memory 2g -p 7860:7860 stillwell:v4` (tested).
+- **Vercel:** a protected preview on the Beta container runtime (free Hobby plan): `https://stillwell-icvh2zqn9-webworkscollective887-6611s-projects.vercel.app` (sign in to the owner's Vercel account to open it; unauthenticated requests are redirected to login). Request bodies over **4.5 MB are refused by the platform**, so uploads are limited to 4 MB and the browser shrinks oversized photos before sending. `Dockerfile.vercel` is a copy of `Dockerfile` that selects the container runtime (keep them in sync). Redeploy with `vercel deploy`; do **not** use `--prod` without also protecting production. Earlier previews were left in place.
 - **Hugging Face Docker Spaces** now need a paid PRO subscription, so they were not used.
 
 No secrets are needed at runtime.
