@@ -66,7 +66,7 @@ export function Caution({ children, title = 'Please remember' }: { children: Rea
 
 export function AssessmentInvite({ heading = 'Try the experimental assessment' }: { heading?: string }) {
   return (
-    <section className="border-t border-ink bg-bluesoft">
+    <section className="border-t border-ink bg-accentsoft">
       <div className="wrap grid-12 py-16 md:py-24">
         <h2 className="lg:col-span-7">{heading}</h2>
         <div className="measure lg:col-span-4 lg:col-start-9">

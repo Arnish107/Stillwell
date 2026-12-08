@@ -7,7 +7,7 @@ const N = 49
 
 interface Mark { x: number; y: number; w: number; h: number; fill: string; o: number }
 
-const A = 'var(--accent)', M = 'var(--accent-muted)', I = 'var(--ink)', S = 'var(--blue-soft)', B = '#1f4fd1'
+const A = 'var(--accent)', M = 'var(--accent-muted)', I = 'var(--ink)', S = 'var(--accent-soft)', B = '#1f4fd1'
 const each = (fn: (i: number) => Mark) => Array.from({ length: N }, (_, i) => fn(i))
 
 const wave = drawnWave(96, 148, 368, 250, 3, N)

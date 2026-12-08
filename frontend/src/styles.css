@@ -7,27 +7,27 @@
 @font-face { font-family: 'Apfel Grotezk'; src: url('./assets/fonts/ApfelGrotezk-Fett.woff2') format('woff2'); font-weight: 700 900; font-display: swap; }
 @font-face { font-family: 'Apfel Fallback'; src: local('Arial'); size-adjust: 99%; ascent-override: 92%; descent-override: 24%; line-gap-override: 0%; }
 
-/* Palette taken from webworkscollective.com. Contrast against --paper is noted. */
+/* Green and beige. Contrast against --paper is noted. */
 :root {
-  --paper: #f7f9fc;
-  --warm: #faf8f4;
-  --paper-2: #e9f0fa;
-  --blue-soft: #dbe7fb;
+  --paper: #f5f0e4;
+  --warm: #fbf8f0;
+  --paper-2: #ebe4d2;
+  --accent-soft: #dbe5d0;
   --surface: #ffffff;
-  --ink: #0d1a33;            /* 16.4:1 */
-  --ink-soft: #43506b;       /* 7.7:1 */
-  --accent: #1d4fb2;         /* 7.0:1 */
-  --accent-strong: #123a8a;
-  --accent-muted: #6d8fd3;   /* graphics only */
+  --ink: #18271d;            /* 13.7:1 */
+  --ink-soft: #48564a;       /* 6.8:1 */
+  --accent: #2f6043;         /* 6.4:1 */
+  --accent-strong: #1e422d;
+  --accent-muted: #6f9478;   /* graphics only */
   --on-accent: #ffffff;
-  --rule: #c5d3e8;           /* decorative hairlines */
-  --control-border: #56647f; /* 5.7:1 */
-  --wash: #e9f0fa;
+  --rule: #d4cab2;           /* decorative hairlines */
+  --control-border: #606a55; /* 5.0:1 */
+  --wash: #ebe4d2;
   --warn-bg: #fbf1dc;
   --warn-border: #a96b00;
   --warn-ink: #4e3300;
   --danger: #8a2d2d;
-  --focus: #1d4fb2;
+  --focus: #2f6043;
 }
 
 @theme inline {
@@ -39,7 +39,7 @@
   --color-accent: var(--accent);
   --color-rule: var(--rule);
   --color-wash: var(--wash);
-  --color-bluesoft: var(--blue-soft);
+  --color-accentsoft: var(--accent-soft);
   --font-sans: 'Apfel Grotezk', 'Apfel Fallback', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Apfel Grotezk', 'Apfel Fallback', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, 'Cascadia Mono', Consolas, monospace;
@@ -61,7 +61,7 @@ strong, b { font-weight: 700; }
 a { color: var(--accent); text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
 a:hover { color: var(--accent-strong); text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-::selection { background: var(--blue-soft); }
+::selection { background: var(--accent-soft); }
 }
 
 @layer components {

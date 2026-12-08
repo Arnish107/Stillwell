@@ -105,7 +105,7 @@ export default function HeroCanvas() {
         {[{ x: 165, name: 'Logistic regression' }, { x: 485, name: 'MobileNetV2' }].map((m) => (
           <g key={m.name} className="h-model">
             <rect x={m.x - 105} y="364" width="210" height="84" fill="var(--surface)" stroke="var(--ink)" strokeWidth="1.2" />
-            {[-48, -24, 0, 24, 48].map((dx) => <circle key={dx} className="h-node" cx={m.x + dx} cy="392" r="5.5" fill="var(--blue-soft)" stroke="var(--accent)" />)}
+            {[-48, -24, 0, 24, 48].map((dx) => <circle key={dx} className="h-node" cx={m.x + dx} cy="392" r="5.5" fill="var(--accent-soft)" stroke="var(--accent)" />)}
             <path d={`M${m.x - 48} 392 H${m.x + 48}`} stroke="var(--accent)" strokeWidth=".8" />
             <text x={m.x} y="431" textAnchor="middle" style={{ ...mono, fill: 'var(--ink)' }}>{m.name}</text>
           </g>
@@ -121,7 +121,7 @@ export default function HeroCanvas() {
         <rect className="h-out" x="150" y="514" width="340" height="62" fill="var(--ink)" />
         <g className="h-out-text" textAnchor="middle">
           <text x="320" y="541" fontSize="19" fill="#fff">Assessment result</text>
-          <text x="320" y="563" style={{ ...mono, fontSize: 13, fill: '#b5c2dc' }}>closer to one of two training groups</text>
+          <text x="320" y="563" style={{ ...mono, fontSize: 13, fill: '#bfccb6' }}>closer to one of two training groups</text>
         </g>
       </svg>
     </figure>

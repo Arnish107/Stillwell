@@ -15,7 +15,7 @@ export function Waveform({ analyser, height = 120, seconds }: { analyser: RefObj
     const g = c.getContext('2d')!
     const css = getComputedStyle(document.documentElement)
     const token = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback
-    const accent = token('--accent', '#1d4fb2'), ink = token('--ink', '#0d1a33'), rule = token('--rule', '#c5d3e8')
+    const accent = token('--accent', '#2f6043'), ink = token('--ink', '#18271d'), rule = token('--rule', '#d4cab2')
     const heard = new Float32Array(SLOTS).fill(-1)
     const started = performance.now()
     let raf = 0, buf = new Float32Array(2048), filled = 0

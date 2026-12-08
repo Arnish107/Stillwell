@@ -146,7 +146,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="border-t border-ink bg-bluesoft" aria-labelledby="ready">
+      <section className="border-t border-ink bg-accentsoft" aria-labelledby="ready">
         <div className="wrap py-20 md:py-32">
           <h2 id="ready" className="display">Ready when<br />you are.</h2>
           <div className="grid-12 mt-10 items-end">
