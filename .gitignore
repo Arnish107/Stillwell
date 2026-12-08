@@ -1,0 +1,17 @@
+.venv/
+node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*
+kaggle.json
+*.log
+# Never commit credentials or user data
+
+.vercel
+.env*
+
+# Downloaded third-party voice recordings: never upload or commit
+experiments/voice-retraining/external-data

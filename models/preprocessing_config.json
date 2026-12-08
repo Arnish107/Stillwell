@@ -1,0 +1,31 @@
+{
+  "voice": {
+    "features": [
+      "MDVP:Jitter(%)",
+      "MDVP:Jitter(Abs)",
+      "MDVP:RAP",
+      "MDVP:PPQ",
+      "Jitter:DDP",
+      "MDVP:Shimmer",
+      "MDVP:Shimmer(dB)",
+      "Shimmer:APQ3",
+      "Shimmer:APQ5",
+      "MDVP:APQ",
+      "Shimmer:DDA",
+      "NHR",
+      "HNR"
+    ],
+    "transform": "natural log of the first 12 features after clipping at 1e-8; HNR (last) stays raw; then StandardScaler",
+    "audio": "FFmpeg decode to mono float32 at 44.1 kHz; best_window() slides a 0.2 s window in 0.01 s steps, keeps windows that are >=95% voiced, and picks the lowest MDVP:Shimmer/0.02 + MDVP:Jitter(%)/0.004",
+    "clip_seconds": 0.2,
+    "window_step_seconds": 0.01,
+    "pitch_floor": 75,
+    "pitch_ceiling": 500,
+    "odd_feature_abs_z_threshold": 3
+  },
+  "wave": {
+    "decode": "tf.image.decode_image(channels=3)",
+    "resize": "tf.image.resize to 224x224 (bilinear), once, inside load()",
+    "scaling": "mobilenet_v2.preprocess_input (-1..1)"
+  }
+}

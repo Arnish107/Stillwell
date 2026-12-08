@@ -1,0 +1,36 @@
+{
+  "voice_weight": 0.0,
+  "wave_weight": 1.0,
+  "method": "weighted late fusion: fused = w*P_voice + (1-w)*P_wave",
+  "how_chosen": "notebook 8 grid search: 21 voice weights from 0 to 1 in steps of 0.05, scored by accuracy on the 3600 SIMULATED validation pairs (18 recordings from 3 people, 200 random same-class pairings each); the first weight with the highest accuracy is kept",
+  "validation_accuracy_by_weight": {
+    "0.00": 0.9625,
+    "0.05": 0.9625,
+    "0.10": 0.9625,
+    "0.15": 0.9592,
+    "0.20": 0.9581,
+    "0.25": 0.9558,
+    "0.30": 0.95,
+    "0.35": 0.9406,
+    "0.40": 0.9333,
+    "0.45": 0.9278,
+    "0.50": 0.9139,
+    "0.55": 0.8953,
+    "0.60": 0.8744,
+    "0.65": 0.8433,
+    "0.70": 0.7406,
+    "0.75": 0.5958,
+    "0.80": 0.5492,
+    "0.85": 0.4981,
+    "0.90": 0.4119,
+    "0.95": 0.3333,
+    "1.00": 0.3333
+  },
+  "tied_best_weights": [
+    0.0,
+    0.05,
+    0.1
+  ],
+  "modality_excluded": "voice",
+  "source": "parkinson-s-fusion (8).ipynb, cell 7"
+}

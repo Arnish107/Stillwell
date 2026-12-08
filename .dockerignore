@@ -1,0 +1,25 @@
+.venv
+.git
+node_modules
+frontend/node_modules
+frontend/dist
+data
+original
+training
+tests
+reports
+docs
+__pycache__
+*.pyc
+.pytest_cache
+*.md
+!README.md
+.env*
+.vercel
+backups
+parkinson-s-fusion-notebook.ipynb
+reference
+backups
+
+# Downloaded third-party voice recordings: never upload or commit
+experiments/voice-retraining/external-data
