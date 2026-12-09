@@ -138,6 +138,8 @@ async function checkResult(page, data, label, basis) {
   if (basis) check(`${label}: labelled experimental`, (await page.getByTestId('result-label').textContent()) === 'Experimental assessment result')
   if (basis) check(`${label}: says it relies on the drawing`, (await page.getByTestId('config-note').textContent()).includes('relies on drawing classification'))
   const body = await page.locator('main').innerText()
+  if (basis) check(`${label}: short disclaimer shown`, (await page.getByTestId('disclaimer').textContent()).includes('not a medical diagnosis'))
+  if (basis) check(`${label}: only one result block (no repeated sections)`, (await page.locator('main h2').count()) === 0)
   check(`${label}: no score tables or weights`, !/\b0\.\d+\b|\d ?%|Combined score|[Ww]eight|81 short|Research details|Based on your/.test(body))
 }
 
@@ -184,7 +186,7 @@ async function flows(browser, engine, view) {
     const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download summary' }).click()])
     const text = fs.readFileSync(await dl.path(), 'utf8')
     check(`${label}: summary has the one result`, text.includes('EXPERIMENTAL ASSESSMENT RESULT') && text.includes('relies on drawing classification') && !text.includes('81 short') && !text.includes('Raw model output'))
-    await page.getByRole('button', { name: 'Start a new assessment' }).click()
+    await page.getByRole('button', { name: 'Start another assessment' }).click()
     await page.getByRole('heading', { name: 'Before you begin' }).waitFor()
     check(`${label}: restart returns to the start`, true)
 
