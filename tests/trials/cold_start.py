@@ -65,5 +65,5 @@ for i in range(3):
         res.append({"trial": i + 1, "idle_before_s": idle, "first_response_s": round(first, 2), "models_ready_s": round(time.perf_counter() - t, 2),
                     "note": "includes ~1-2 s of `vercel curl` CLI overhead per call"})
     print(res[-1], flush=True)
-out = ROOT / "SCIENCE-FAIR" / "trial-data" / f"cold_{mode}.json"
+out = ROOT / "reports" / "trial-data" / f"cold_{mode}.json"
 out.write_text(json.dumps(res, indent=2))

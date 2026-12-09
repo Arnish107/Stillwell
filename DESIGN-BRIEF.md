@@ -6,7 +6,7 @@ The previous green and serif design is preserved on the `main` branch.
 A research instrument written up as an editorial publication. Large grotesque headlines, thin rules, asymmetric twelve-column compositions, square controls, and one recurring object: the grid-paper "plate" that every diagram sits in. The design language follows webworkscollective.com (the owner's studio site); amphi-forum.org and zamp.ai informed composition and scroll storytelling. No code or artwork was copied from any of them.
 
 ## Audience
-Older adults and people with tremor, low vision, reduced dexterity or cognitive difficulty; also parents, teachers and science-fair judges.
+Older adults and people with tremor, low vision, reduced dexterity or cognitive difficulty; also caregivers, clinicians and researchers.
 
 ## Colour (CSS variables in `frontend/src/styles.css`)
 Green and beige, requested by the owner after the first blue version.

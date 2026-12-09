@@ -114,14 +114,14 @@ a(f"\n- **Near-duplicate audit:** {pc(au['fraction_of_test_with_near_identical_t
 
 a("## 8. Application timing against the 30-second target\n")
 import statistics as _st
-_td = ROOT / "SCIENCE-FAIR" / "trial-data"
+_td = ROOT / "reports" / "trial-data"
 a("| Where measured | Trials | Mean total request (s) | Min (s) | Max (s) | Trials under 30 s |\n|---|---|---|---|---|---|")
 for _t in ("local", "container", "vercel"):
     _f = _td / f"api_{_t}.json"
     if _f.exists():
         _d = json.loads(_f.read_text(encoding="utf-8")); _v = [x["request_total_s"] for x in _d["timings"]]
         a(f"| {_d['label']} | {len(_v)} | {_st.mean(_v):.2f} | {min(_v):.2f} | {max(_v):.2f} | {sum(x < 30 for x in _v)} of {len(_v)} |")
-a("\nEach trial sent a synthetic 10-second recording and a drawing (PNG, PDF and JPEG in rotation) in one request, after one uncounted warm-up. Time includes upload and the server's whole analysis, not the 10 s of recording or the countdown. Per-stage figures (audio conversion, voice features, voice inference, image conversion, drawing inference, fusion) and cold starts are in `SCIENCE-FAIR/PROCESSING-TIMES.md`. Synthetic recordings exercise the pipeline; they say nothing about accuracy.")
+a("\nEach trial sent a synthetic 10-second recording and a drawing (PNG, PDF and JPEG in rotation) in one request, after one uncounted warm-up. Time includes upload and the server's whole analysis, not the 10 s of recording or the countdown. Per-stage figures (audio conversion, voice features, voice inference, image conversion, drawing inference, fusion) and cold starts are in `reports/performance/PROCESSING-TIMES.md`. Synthetic recordings exercise the pipeline; they say nothing about accuracy.")
 a("\nThe notebook's own `best_window` search took about 10.9 s on a 10-second recording on the development machine; the production version selects the identical window about four times faster (tests prove the chosen window is identical).")
 a("")
 

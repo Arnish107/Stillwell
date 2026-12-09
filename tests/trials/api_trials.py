@@ -5,7 +5,7 @@
     python tests/trials/api_trials.py https://<preview>.vercel.app "Vercel protected preview" vercel --vercel
 
 Every row is an OBSERVATION (what was sent, what came back, how long it took, whether it met the stated expectation). Nothing is typed in.
-Writes SCIENCE-FAIR/trial-data/api_<tag>.json. For the Vercel preview, requests go through `vercel curl` (which signs in with the owner's
+Writes reports/trial-data/api_<tag>.json. For the Vercel preview, requests go through `vercel curl` (which signs in with the owner's
 Vercel login), so the preview stays protected.
 """
 from __future__ import annotations
@@ -38,7 +38,7 @@ from tests.conftest import make_pdf, wave_image  # noqa: E402
 BASE, LABEL, TAG = sys.argv[1].rstrip("/"), sys.argv[2], sys.argv[3]
 USE_VERCEL = "--vercel" in sys.argv
 DOCKER = sys.argv[sys.argv.index("--docker") + 1] if "--docker" in sys.argv else None
-OUT = ROOT / "SCIENCE-FAIR" / "trial-data"
+OUT = ROOT / "reports" / "trial-data"
 OUT.mkdir(parents=True, exist_ok=True)
 WORK = Path(tempfile.mkdtemp())
 rows: list[dict] = []

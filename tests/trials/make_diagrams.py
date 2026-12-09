@@ -5,7 +5,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
-FIG = Path(__file__).resolve().parents[2] / "SCIENCE-FAIR" / "figures"; FIG.mkdir(exist_ok=True)
+FIG = Path(__file__).resolve().parents[2] / "docs" / "figures"; FIG.mkdir(exist_ok=True)
 INK, BLUE, GREY, LB, LG = "#111111", "#1f4fd1", "#6b6b6b", "#e4ebfb", "#f1f1f1"
 plt.rcParams.update({"font.family": "DejaVu Sans", "savefig.facecolor": "white", "figure.facecolor": "white"})
 

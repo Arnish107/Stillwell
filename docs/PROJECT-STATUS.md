@@ -1,4 +1,4 @@
-# Stillwell
+# Project status
 
 An experimental, research-only web app built around the supplied notebook `parkinson-s-fusion (8).ipynb` (authoritative). It looks at two things and can combine them:
 

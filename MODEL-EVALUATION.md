@@ -117,7 +117,7 @@ Selected by cross-validation in this environment: notebook method **0.01**, corr
 | Docker container stillwell:v3 (Linux, python 3.12, TF 2.20) | 10 | 3.01 | 2.46 | 3.43 | 10 of 10 |
 | Vercel protected preview (container runtime) | 10 | 6.60 | 5.57 | 7.72 | 10 of 10 |
 
-Each trial sent a synthetic 10-second recording and a drawing (PNG, PDF and JPEG in rotation) in one request, after one uncounted warm-up. Time includes upload and the server's whole analysis, not the 10 s of recording or the countdown. Per-stage figures (audio conversion, voice features, voice inference, image conversion, drawing inference, fusion) and cold starts are in `SCIENCE-FAIR/PROCESSING-TIMES.md`. Synthetic recordings exercise the pipeline; they say nothing about accuracy.
+Each trial sent a synthetic 10-second recording and a drawing (PNG, PDF and JPEG in rotation) in one request, after one uncounted warm-up. Time includes upload and the server's whole analysis, not the 10 s of recording or the countdown. Per-stage figures (audio conversion, voice features, voice inference, image conversion, drawing inference, fusion) and cold starts are in `reports/performance/PROCESSING-TIMES.md`. Synthetic recordings exercise the pipeline; they say nothing about accuracy.
 
 The notebook's own `best_window` search took about 10.9 s on a 10-second recording on the development machine; the production version selects the identical window about four times faster (tests prove the chosen window is identical).
 

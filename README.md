@@ -1,6 +1,6 @@
 # Stillwell
 
-**An accessible, research-only machine learning platform that explores Parkinson's disease classification from two simple inputs: a sustained "ahhh" voice recording and a hand-drawn wave.**
+**An experimental multimodal machine learning research platform for Parkinson's disease classification. It combines a sustained-vowel voice recording and a hand-drawn wave through weighted late fusion, and is built to be accessible, private and explicit about its limits.**
 
 > **Live site:** https://stillwell-ten.vercel.app  ·  **Demo video:** [`demo/stillwell-demo.mp4`](demo/stillwell-demo.mp4)
 
@@ -8,13 +8,13 @@
 
 ## Medical disclaimer
 
-Stillwell is an **experimental student research prototype. It is not a medical device and does not diagnose Parkinson's disease.** Its output can be wrong, and it neither confirms nor rules out the disease. It has not been tested in a clinical study or approved by any regulator. If you have symptoms that concern you, speak with a healthcare professional.
+Stillwell is an **experimental research prototype. It is not a medical device and does not diagnose Parkinson's disease.** Its output can be wrong, and it neither confirms nor rules out the disease. It has not been tested in a clinical study or approved by any regulator. If you have symptoms that concern you, speak with a healthcare professional.
 
 ## What it does
 
 1. **Voice.** The browser records 10 seconds of a sustained vowel. The server converts it, finds the steadiest 0.2-second voiced stretch, measures 13 jitter/shimmer/noise features with Praat, and classifies them (logistic regression).
 2. **Drawing.** The user uploads a photo of a wave drawn in blue pencil or crayon on white paper. A MobileNetV2 classifier reads it.
-3. **Result.** A weighted late-fusion step combines the two probabilities: `fused = w·P_voice + (1−w)·P_drawing`, with `w` read from [`models/fusion_config.json`](models/fusion_config.json). The result page shows **one** experimental result with a one-sentence statement of what it was based on. Because the validated weight is currently `w = 0.0`, the result is driven by the drawing and the page says so. Voice-only submissions give no result.
+3. **Result.** A weighted late-fusion step combines the two probabilities: `fused = w·P_voice + (1−w)·P_drawing`, with `w` read from [`models/fusion_config.json`](models/fusion_config.json). The result page shows **one** experimental result: the fused model score as a percentage (the server's value × 100, two decimals; experimental model output, not a clinically validated probability), the classification, and a one-sentence statement of what it was based on. Because the validated weight is currently `w = 0.0`, the result is driven by the drawing and the page says so. Voice-only submissions give no result.
 
 Detailed methodology, fusion weights, validation results and limitations are on the site's *Research* page and in [`MODEL-CARD.md`](MODEL-CARD.md) and [`MODEL-EVALUATION.md`](MODEL-EVALUATION.md).
 
@@ -56,10 +56,8 @@ reference/      the supplied research notebooks (7 and 8; notebook 8 is authorit
 original/       the three original Colab scripts, credentials redacted
 experiments/    voice re-training and outside-recording experiments (protocol, results, notebook; third-party data NOT included)
 tests/          pytest suite, synthetic signal helpers, browser/API/parity trial scripts
-reports/        timing, parity and scan outputs
-docs/           API reference, project status, AI-usage and video notes
-SCIENCE-FAIR/   science-fair materials: problems and solutions, trial data, processing times, screenshots
-SUBMISSION/     written submission and figures
+reports/        trial data, performance timings, prediction-parity and container-scan outputs
+docs/           API reference, project status, deployment notes, problems and solutions, figures, screenshots, AI usage
 video/          scripts that record, narrate and edit the demo video
 demo/           finished 32-second demo video, narration audio, subtitles
 Dockerfile, Dockerfile.vercel, .vercelignore   deployment
@@ -103,11 +101,11 @@ cd frontend; npm run typecheck; npm run lint; npm run build
 node tests/trials/redesign_check.mjs                  # browser suite (Chrome + WebKit via Playwright), see the script header
 .\.venv\Scripts\python tests/trials/api_trials.py      # 41 API trials
 ```
-Reports: [`TEST-REPORT.md`](TEST-REPORT.md) (functional, browser, accessibility, timing), [`SECURITY-REVIEW.md`](SECURITY-REVIEW.md), [`SCIENCE-FAIR/PROCESSING-TIMES.md`](SCIENCE-FAIR/PROCESSING-TIMES.md). Prediction parity before and after the redesign is checked with `tests/trials/redesign_parity.py`.
+Reports: [`TEST-REPORT.md`](TEST-REPORT.md) (functional, browser, accessibility, timing), [`SECURITY-REVIEW.md`](SECURITY-REVIEW.md), [`reports/performance/PROCESSING-TIMES.md`](reports/performance/PROCESSING-TIMES.md). Prediction parity before and after the redesign is checked with `tests/trials/redesign_parity.py`.
 
 ## Deployment
 
-Production runs on Vercel (container runtime) from `Dockerfile.vercel`; `vercel deploy` makes a protected preview and `vercel promote` makes it public. Steps and findings: [`SCIENCE-FAIR/DEPLOYMENT.md`](SCIENCE-FAIR/DEPLOYMENT.md).
+Production runs on Vercel (container runtime) from `Dockerfile.vercel`; `vercel deploy` makes a protected preview and `vercel promote` makes it public. Steps and findings: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 
 ## Model performance and limitations
 
@@ -119,7 +117,7 @@ See [`MODEL-EVALUATION.md`](MODEL-EVALUATION.md). In short: small, imbalanced vo
 
 ## AI assistance and attribution
 
-Large parts of the application, tests, documentation and video tooling were written with **Claude (Anthropic) via Claude Code**, directed and reviewed by the project owner. Narration uses Microsoft Edge's neural text-to-speech voice through the `edge-tts` package. Details and what was verified by running code: [`docs/AI-USAGE.md`](docs/AI-USAGE.md). Problems met and how they were solved: [`SCIENCE-FAIR/PROBLEMS-AND-SOLUTIONS.md`](SCIENCE-FAIR/PROBLEMS-AND-SOLUTIONS.md).
+Large parts of the application, tests, documentation and video tooling were written with **Claude (Anthropic) via Claude Code**, directed and reviewed by the project owner. Narration uses Microsoft Edge's neural text-to-speech voice through the `edge-tts` package. Details and what was verified by running code: [`docs/AI-USAGE.md`](docs/AI-USAGE.md). Problems met and how they were solved: [`docs/PROBLEMS-AND-SOLUTIONS.md`](docs/PROBLEMS-AND-SOLUTIONS.md).
 
 ## Licence
 

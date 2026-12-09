@@ -6,7 +6,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[2]
-SF = ROOT / "SCIENCE-FAIR"; TD = SF / "trial-data"; FIG = SF / "figures"; FIG.mkdir(exist_ok=True)
+TD = ROOT / "reports" / "trial-data"; FIG = ROOT / "docs" / "figures"; FIG.mkdir(exist_ok=True)
+TRIALS = ROOT / "reports" / "trials"; PERF = ROOT / "reports" / "performance"
 INK, BLUE, GREY, LGREY, RED = "#111111", "#1f4fd1", "#6b6b6b", "#d9d9d9", "#b3261e"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 13, "axes.edgecolor": INK, "axes.labelcolor": INK, "text.color": INK, "xtick.color": INK, "ytick.color": INK,
                      "figure.facecolor": "white", "axes.facecolor": "white", "savefig.facecolor": "white"})
@@ -34,7 +35,7 @@ for tag, lbl in (("local", "Local server"), ("container", "Docker container stil
             t, t < 30, f"cold trial {c['trial']} of 3" + ("; includes CLI overhead" if tag == "vercel" else ""))
 for a_ in json.load(open(TD / "auth_vercel.json")):
     add("Vercel protected preview", "curl (no login)", "[Deployment authentication] " + a_["input"], "login required before any content or API is reachable", a_["observed"], None, a_["pass"], "checked on the final preview")
-with open(SF / "APP-TRIALS.csv", "w", newline="", encoding="utf-8-sig") as f:
+with open(TRIALS / "APP-TRIALS.csv", "w", newline="", encoding="utf-8-sig") as f:
     w = csv.writer(f)
     w.writerow(["Trial number", "Device / environment", "Browser", "Input type", "Expected behavior", "Observed behavior", "Processing time (s)", "Pass/fail", "Additional observations"])
     w.writerows(rows)
@@ -50,7 +51,7 @@ for tag in api:
     ts = api[tag]["timings"]
     stats[tag] = {k: [t[k] for t in ts if t.get(k) is not None] for k, _ in STAGES}
 def ms(v): return (round(st.mean(v), 3), round(min(v), 3), round(max(v), 3)) if v else ("", "", "")
-with open(SF / "PROCESSING-TIMES.csv", "w", newline="", encoding="utf-8-sig") as f:
+with open(PERF / "PROCESSING-TIMES.csv", "w", newline="", encoding="utf-8-sig") as f:
     w = csv.writer(f); w.writerow(["Environment", "Stage", "Trials", "Mean (s)", "Min (s)", "Max (s)", "Individual trials (s)"])
     for tag in api:
         for k, lbl in STAGES:
@@ -70,7 +71,7 @@ md += ["\n## Cold start (seconds until the models are loaded and `/api/health` r
 for tag, cs in cold.items():
     v = [c["models_ready_s"] for c in cs]; m = ms(v); md.append(f"| {ENV[tag]} | {', '.join(str(x) for x in v)} | {m[0]} | {m[1]} | {m[2]} |")
 md.append("\nVercel cold-start figures were taken with `vercel curl` and include a second or two of CLI start-up on every poll. All cold starts were far below 30 s.\n")
-(SF / "PROCESSING-TIMES.md").write_text("\n".join(md), encoding="utf-8")
+(PERF / "PROCESSING-TIMES.md").write_text("\n".join(md), encoding="utf-8")
 
 # ---------------------------------------------------------------- figure: processing time
 fig, ax = plt.subplots(1, 2, figsize=(13, 5.6), gridspec_kw={"width_ratios": [1.5, 1]})

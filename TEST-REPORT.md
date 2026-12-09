@@ -103,7 +103,7 @@ The same MP3 and PNG were passed to the model on Windows (TensorFlow 2.22) and i
 
 ## 4. Real browser, end to end (Edge, fake microphone playing a WAV file)
 
-**Version 3 re-run (40 browser trials, Edge and Chrome, `SCIENCE-FAIR/APP-TRIALS.csv`): all passed.** Microphone permission denied (explanation and retry shown), three consecutive recordings per browser (recording began 3.1-3.4 s after pressing Begin; stopped automatically after 9.98-10.06 s), playback present, three complete assessments per browser (PNG, PDF, 4.2 MB phone-size JPEG shrunk in the browser; mean ink colour of the previewed drawing stayed blue), results page with three sections, contribution table and disclaimers, four invalid uploads refused with plain messages, five pages at four widths with no horizontal scrolling, no console errors. The fake microphone feeds a synthetic vowel, so this tests the interface and pipeline, not voice accuracy. The older v2.1 description follows.
+**Version 3 re-run (40 browser trials, Edge and Chrome, `reports/trials/APP-TRIALS.csv`): all passed.** Microphone permission denied (explanation and retry shown), three consecutive recordings per browser (recording began 3.1-3.4 s after pressing Begin; stopped automatically after 9.98-10.06 s), playback present, three complete assessments per browser (PNG, PDF, 4.2 MB phone-size JPEG shrunk in the browser; mean ink colour of the previewed drawing stayed blue), results page with three sections, contribution table and disclaimers, four invalid uploads refused with plain messages, five pages at four widths with no horizontal scrolling, no console errors. The fake microphone feeds a synthetic vowel, so this tests the interface and pipeline, not voice accuracy. The older v2.1 description follows.
 
 Intro and consent; voice instructions (exact sentence checked in the page text); microphone preparation; countdown; recording; playback; drawing page (every required instruction, material, photography line and the limit text checked in the page text; blue reference stroke `#1f4fd1`; camera input present); upload of a **6.2 MB** photo, which the browser shrank to 1.2 MB with a notice; "Use this drawing" disabled until the three confirmations are ticked; review; analysis (4.1 s); results with voice, hand movement and combined sections and the 40/60 explanation. **Console errors: none.** Forbidden materials (graphite pencil, black pen, lined paper) are never recommended.
 
@@ -116,7 +116,7 @@ Intro and consent; voice instructions (exact sentence checked in the page text);
 
 ## 6. Timing against the 30-second target
 
-Time = upload + the server's whole analysis; excludes the 10 s recording and the countdown. Per environment: one uncounted warm-up, then 10 requests with different synthetic 10 s recordings and drawings (PNG, PDF and JPEG in rotation). Individual trials, per-stage figures and cold starts: `SCIENCE-FAIR/PROCESSING-TIMES.md` and `.csv`.
+Time = upload + the server's whole analysis; excludes the 10 s recording and the countdown. Per environment: one uncounted warm-up, then 10 requests with different synthetic 10 s recordings and drawings (PNG, PDF and JPEG in rotation). Individual trials, per-stage figures and cold starts: `reports/performance/PROCESSING-TIMES.md` and `.csv`.
 
 | Where | Mean total | Min | Max | Under 30 s |
 |---|---|---|---|---|
@@ -147,6 +147,6 @@ Server stages (container means): audio conversion 0.23 s, voice preprocessing + 
 - **Real human voices.** All voice tests use synthetic vowels (they exercise the pipeline; they say nothing about accuracy, and several synthetic voices produce unusual measurements).
 - Real microphone start latency, screen readers, users with tremor, load testing on Vercel, behaviour after Vercel scales to zero beyond the single cold start measured.
 - Vercel timing used `vercel curl` from the PC (includes network and CLI overhead); recordings were synthetic. Browser trials were not run through the protected preview (a browser would need the owner's login); they ran against the same image on localhost.
-- **Browsers actually tested:** Microsoft Edge and Google Chrome (installed versions recorded in `SCIENCE-FAIR/APP-TRIALS.csv`), on Windows. Mobile runs are Chromium **emulation** (viewport, touch, user agent), not a physical phone.
+- **Browsers actually tested:** Microsoft Edge and Google Chrome (installed versions recorded in `reports/trials/APP-TRIALS.csv`), on Windows. Mobile runs are Chromium **emulation** (viewport, touch, user agent), not a physical phone.
 - The browser countdown check relies on the measured 3.1-3.4 s delay before recording starts; the sampler for the on-screen digits captured only the last digit.
 - The model results are research prototypes: see MODEL-EVALUATION.md for the (weak) voice result and the simulated fusion evaluation.

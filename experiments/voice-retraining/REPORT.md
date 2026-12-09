@@ -99,7 +99,7 @@ Intervals resample people and drawings, not the thousands of repeated pairs.
 ## 5. Recommended next steps
 
 1. **Keep the voice weight at 0.0.**
-2. **Describe the voice score as unvalidated** wherever the app or the trifold shows it.
+2. **Describe the voice score as unvalidated** wherever the app or any write-up shows it.
 3. **Before more retraining, get better data:** app-style microphone recordings of at least 10 seconds, from age-matched people with and without Parkinson's.
 4. **Drop NHR** (and the two duplicate features) in any later retraining.
 5. **To prove fusion helps,** collect voice and drawing from the same people. This needs your fair's human-participant approval first.
@@ -144,7 +144,7 @@ Age and sex alone, with no voice at all, scored AUC **0.85** (0.73 among those 5
 - It does not show that voice is useless for Parkinson's research. It shows this model's earlier results should not be assumed to apply to new recordings.
 
 ### Handling the files
-They are in `external-data/` inside this folder (which OneDrive syncs). They are excluded from Vercel, Docker and Git. Do not add them to partner packages or the submission.
+They are in `external-data/` inside this folder (which OneDrive syncs). They are excluded from Vercel, Docker and Git. Do not add them to release packages or any public repository.
 
 ## Reproduce
 
@@ -154,5 +154,5 @@ They are in `external-data/` inside this folder (which OneDrive syncs). They are
 
 Seeds are fixed at 42 (repeats 42–51). Search space: `results/search_space.json`. Added packages: xgboost 3.4.1, nbformat, nbclient, ipykernel. The candidate model is saved in `models/voice_candidate.joblib` inside this folder and is not used by the app.
 
-## Figures for the trifold
+## Figures
 `figures/` (PNG and SVG): voice-model-comparison, validation-confusion-matrices, test-confusion-matrices, fusion-weight-validation, window-selection-effect, learning-curve, feature-correlation.

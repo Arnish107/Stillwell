@@ -1,6 +1,6 @@
 # Model card: Stillwell fusion models (v3.0.0, notebook 8)
 
-**Intended use:** research and education (science-fair demonstration, approved test users). **Not** for diagnosis, screening of the public, treatment decisions, or any clinical use. No clinical validation, regulatory review or medical endorsement exists.
+**Intended use:** research and education (demonstrations, approved test users). **Not** for diagnosis, screening of the public, treatment decisions, or any clinical use. No clinical validation, regulatory review or medical endorsement exists.
 
 **Source of truth:** the supplied notebook `parkinson-s-fusion (7).ipynb` (kept unmodified in `reference/`). All figures below are calculated by this project's code and are tabulated, with confidence intervals and confusion matrices, in [MODEL-EVALUATION.md](MODEL-EVALUATION.md), which is regenerated from the saved results. The previous model (22-feature neural network) is described in `backups/v1/MODEL-CARD.md` and is no longer used.
 

@@ -20,7 +20,7 @@ No photographs. All illustrations are original SVG (`frontend/src/components/Gra
 Links point to Parkinson's Foundation, The Michael J. Fox Foundation, APDA, NINDS, NIA, WHO, Parkinson's UK, and ClinicalTrials.gov. Stillwell is not affiliated with or endorsed by any of them. Pages and helpline numbers were checked on 2026-12-01.
 
 ## Authors
-Written with Claude (Anthropic) for a student science project. No team members, affiliations or endorsements are claimed.
+Written with Claude (Anthropic) under the project owner's direction. No team members, affiliations or endorsements are claimed.
 
 ## Additional attributions and notices
 - **Outside voice test data:** Prior et al., figshare, 2023, https://doi.org/10.6084/m9.figshare.23849127 (81 telephone recordings). The record lists no licence, so the recordings and per-participant rows are **not** redistributed here; only aggregate results of the one experiment are published.

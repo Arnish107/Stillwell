@@ -26,12 +26,6 @@ experiments/voice-retraining/external-data
 
 # Not needed to build or run the app
 experiments
-SUBMISSION
-SCIENCE-FAIR
-SCIENCE-FAIR-PARTNER-PACKAGE*
-STILLWELL-PARTNER-PACKAGE*
-EMAIL-TO-PARTNER.md
-MESSAGE-TO-PARTNER.md
 demo
 video
 logo
