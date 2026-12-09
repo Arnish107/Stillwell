@@ -2,6 +2,27 @@
 
 Run 2026-12-06/07 on Windows 11 (Python 3.14.4, Node 24, TensorFlow 2.22, Microsoft Edge/Chromium driven by Playwright), then in Docker (Debian, Python 3.12, TensorFlow 2.20) and on a Vercel preview. Everything listed as passing was actually run. Section 10 lists what was **not** tested. The version 1 report is preserved in `backups/v1/TEST-REPORT.md`.
 
+## 0b. Version 6 (final release) verification, 2026-12-09
+
+Everything below was executed; nothing is assumed.
+
+| Check | Result |
+|---|---|
+| Browser suite (Chrome + Playwright WebKit, desktop and mobile emulation, axe, reduced motion, full assessment flow, new results page) | 264 of 264 checks passed |
+| `pytest tests` | 42 passed |
+| Frontend typecheck, lint | clean |
+| Prediction parity (3 identical MP3 + PNG pairs): local Windows server vs the earlier baseline | identical (outputs, labels, fusion weight 0.0) |
+| Same pairs: Docker `stillwell:v6` vs `v5` | identical; production vs v6 container identical; production vs Windows baseline: labels equal, largest numeric difference 5.2e-13 (platform floating point) |
+| Backend and model files (16 SHA-256 hashes) vs the pre-redesign baseline | all match: no model, weight, threshold, preprocessing or backend change |
+| API trials (41) | container 41/41; Vercel protected preview 39 pass, 1 fail, 1 not testable (the empty-POST case returns 404 through `vercel curl`; identical in earlier Vercel runs) |
+| Mean end-to-end time, 10 requests | container 3.0 s (max 3.4); Vercel 6.8 s (max 8.6) |
+| Temporary files after all runs | 0 folders left |
+| Trivy on the v6 image | 74 Critical/High, 0 with a fix available (unchanged baseline) |
+| Live production (`https://stillwell-ten.vercel.app`) | health ok; full real assessment in Chrome with the supplied recording and drawing completed and showed the result page; the signed-out preview address still redirects to the Vercel login (protection unchanged) |
+| Demo video | 1920x1080, 30 fps, H.264 + AAC, 32.2 s, loudness -16.3 LUFS; frames inspected at 27 points across the video; subtitles and narration timed from the speech engine's own word timings |
+
+Not verified: a physical phone or real Safari; a human viewing of the video with sound (the video was checked by extracting frames and measuring audio, not by listening); long-term hosting.
+
 ## 0a. Version 5: green and beige, simpler result page, production
 
 Frontend only; section 0 describes version 4.
