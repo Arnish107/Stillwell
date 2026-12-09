@@ -50,7 +50,7 @@ Sections 1 to 10 below describe version 3. The server code, models and fusion fi
 | Lighthouse, local server with gzip, mobile / desktop | performance: home 99 / 100, assessment 94 / 100, research 99 / 100; accessibility, best practices, SEO 100. Without compression mobile was 73 to 85; the Vercel preview sends Brotli |
 | Docker `stillwell:v4` API trials | 41 of 41 (test rate limit 1000/min); mean 3.0 s, max 3.4 s; temporary folder empty |
 | Trivy, `stillwell:v4` | 74 Critical/High (36 distinct), 0 fixable, as in v3 |
-| Vercel preview `https://stillwell-icvh2zqn9-webworkscollective887-6611s-projects.vercel.app` | signed-out requests 302 to Vercel login; live JS and CSS byte-identical to the tested build; API trials 39 passed, 1 not testable, 1 "failed" (empty request: a real empty POST returns the correct 400, so this is the test tool); mean 8.9 s, 7.4 to 10.7 s (slower than the 6.6 s measured for v3; cause not investigated) |
+| Vercel preview `a protected Vercel preview address (redacted)` | signed-out requests 302 to Vercel login; live JS and CSS byte-identical to the tested build; API trials 39 passed, 1 not testable, 1 "failed" (empty request: a real empty POST returns the correct 400, so this is the test tool); mean 8.9 s, 7.4 to 10.7 s (slower than the 6.6 s measured for v3; cause not investigated) |
 
 Not tested: real Safari, Firefox, a physical phone or camera, real voices, screen readers, people with tremor, and the live preview in a signed-in browser.
 
@@ -134,7 +134,7 @@ Server stages (container means): audio conversion 0.23 s, voice preprocessing + 
 
 ## 8. Vercel protected preview
 
-`https://stillwell-l6m54fvho-webworkscollective887-6611s-projects.vercel.app` (preview, status Ready; Vercel Authentication on). Unauthenticated `GET /`, `GET /api/health` and `POST /api/analyze` all returned HTTP 302 to Vercel's login. Through `vercel curl` (signed in as the owner): 41 API trial rows, 39 passed, **1 failed**, 1 not testable. The failure: an empty request (no fields) returned 404 instead of 400; with `vercel curl` no POST body is sent when there are no form fields, so this is most likely a test-harness artifact (the local server and container return 400 as designed), but it was **not** re-tested with a real empty POST and is left recorded as a failure. The not-testable row is temporary-file deletion, which cannot be inspected from outside the deployment. A 5 MB upload was refused (413) by the platform. Production was **not** promoted. Earlier previews (v1, v2, v2.1) still exist.
+`a protected Vercel preview address (redacted)` (preview, status Ready; Vercel Authentication on). Unauthenticated `GET /`, `GET /api/health` and `POST /api/analyze` all returned HTTP 302 to Vercel's login. Through `vercel curl` (signed in as the owner): 41 API trial rows, 39 passed, **1 failed**, 1 not testable. The failure: an empty request (no fields) returned 404 instead of 400; with `vercel curl` no POST body is sent when there are no form fields, so this is most likely a test-harness artifact (the local server and container return 400 as designed), but it was **not** re-tested with a real empty POST and is left recorded as a failure. The not-testable row is temporary-file deletion, which cannot be inspected from outside the deployment. A 5 MB upload was refused (413) by the platform. Production was **not** promoted. Earlier previews (v1, v2, v2.1) still exist.
 
 ## 9. Frontend build
 

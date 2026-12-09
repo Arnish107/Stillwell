@@ -20,7 +20,7 @@ An experimental, research-only web app built around the supplied notebook `parki
 | End-to-end time (10 timed requests each) | version 4: mean 3.0 s in the container (max 3.4), 8.9 s on Vercel (max 10.7); target 30 s met in every trial |
 | Real tests | version 4: Chrome and Playwright WebKit on Windows (section 0 of [TEST-REPORT.md](TEST-REPORT.md)); no physical phone or real Safari |
 | Docker | `stillwell:v5` built, verified and scanned; `v4`, `v3`, `v2.1`, `v2` and `v1` kept |
-| Vercel | **public production: https://stillwell-ten.vercel.app**; protected preview of the same build: https://stillwell-ld8u88xbl-webworkscollective887-6611s-projects.vercel.app |
+| Vercel | **public production: https://stillwell-ten.vercel.app**; protected preview of the same build: a protected Vercel preview address (redacted) |
 
 ## What changed from version 1
 
@@ -62,7 +62,7 @@ $env:KAGGLE_USERNAME = "<your username>" ; $env:KAGGLE_KEY = "<a NEW key>"
 ## Deployment
 
 - **Docker:** `docker build -t stillwell:v5 .` then `docker run --read-only --tmpfs /tmp:rw,size=256m,uid=1000 --cap-drop ALL --security-opt no-new-privileges --memory 2g -p 7860:7860 stillwell:v5` (tested).
-- **Vercel:** production is **public** at `https://stillwell-ten.vercel.app` (anyone with the link can open it and upload; promoted at the owner's request). Preview and per-deployment addresses still require the owner's Vercel login. Free Hobby plan, Beta container runtime. Request bodies over **4.5 MB are refused by the platform**, so uploads are limited to 4 MB and the browser shrinks oversized photos before sending. `Dockerfile.vercel` is a copy of `Dockerfile` (keep them in sync). `vercel deploy` makes a preview; `vercel promote <preview-url>` makes it public. The previous production build (blue redesign) is `stillwell-48jmj3nh3-webworkscollective887-6611s-projects.vercel.app`.
+- **Vercel:** production is **public** at `https://stillwell-ten.vercel.app` (anyone with the link can open it and upload; promoted at the owner's request). Preview and per-deployment addresses still require the owner's Vercel login. Free Hobby plan, Beta container runtime. Request bodies over **4.5 MB are refused by the platform**, so uploads are limited to 4 MB and the browser shrinks oversized photos before sending. `Dockerfile.vercel` is a copy of `Dockerfile` (keep them in sync). `vercel deploy` makes a preview; `vercel promote <preview-url>` makes it public. The previous production build (blue redesign) is a previous production deployment (redacted).
 - **Hugging Face Docker Spaces** now need a paid PRO subscription, so they were not used.
 
 No secrets are needed at runtime.

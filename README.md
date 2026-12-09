@@ -121,6 +121,10 @@ See [`MODEL-EVALUATION.md`](MODEL-EVALUATION.md). In short: small, imbalanced vo
 
 Large parts of the application, tests, documentation and video tooling were written with **Claude (Anthropic) via Claude Code**, directed and reviewed by the project owner. Narration uses Microsoft Edge's neural text-to-speech voice through the `edge-tts` package. Details and what was verified by running code: [`docs/AI-USAGE.md`](docs/AI-USAGE.md). Problems met and how they were solved: [`SCIENCE-FAIR/PROBLEMS-AND-SOLUTIONS.md`](SCIENCE-FAIR/PROBLEMS-AND-SOLUTIONS.md).
 
+## Licence
+
+No open-source licence has been chosen for the project's own code, so by default all rights are reserved by the author; you may read and run it for review. Third-party data, fonts and software keep their own licences and attributions, listed in [`CREDITS.md`](CREDITS.md).
+
 ## More documents
 
 [`docs/PROJECT-STATUS.md`](docs/PROJECT-STATUS.md) · [`MODEL-CARD.md`](MODEL-CARD.md) · [`DESIGN-BRIEF.md`](DESIGN-BRIEF.md) · [`IMPLEMENTATION-PLAN.md`](IMPLEMENTATION-PLAN.md) · [`docs/API.md`](docs/API.md) · [`CREDITS.md`](CREDITS.md)

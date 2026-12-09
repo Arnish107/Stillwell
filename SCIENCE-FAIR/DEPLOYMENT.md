@@ -4,7 +4,7 @@
 
 | Item | Value |
 |---|---|
-| Final preview URL | `https://stillwell-l6m54fvho-webworkscollective887-6611s-projects.vercel.app` |
+| Final preview URL | `a protected Vercel preview address (redacted)` |
 | Environment | **Preview** (not production). `vercel inspect`: target `preview`, status Ready |
 | Model | `stillwell-fusion` 3.0.0 (notebook 8). Voice weight 0.0, drawing weight 1.0, loaded from `models/fusion_config.json` |
 | Authentication | **Vercel Authentication is on.** Unauthenticated `GET /`, `GET /api/health` and `POST /api/analyze` all returned HTTP 302 to Vercel's login. Tests were made through `vercel curl`, which signs in as the project owner |

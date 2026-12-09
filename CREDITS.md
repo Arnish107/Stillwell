@@ -21,3 +21,10 @@ Links point to Parkinson's Foundation, The Michael J. Fox Foundation, APDA, NIND
 
 ## Authors
 Written with Claude (Anthropic) for a student science project. No team members, affiliations or endorsements are claimed.
+
+## Additional attributions and notices
+- **Outside voice test data:** Prior et al., figshare, 2023, https://doi.org/10.6084/m9.figshare.23849127 (81 telephone recordings). The record lists no licence, so the recordings and per-participant rows are **not** redistributed here; only aggregate results of the one experiment are published.
+- **Geist Mono** (Vercel / Basement Studio), SIL Open Font License 1.1: `frontend/src/assets/fonts/GeistMono-OFL.txt`. **Apfel Grotezk** (Collletttivo), SIL OFL 1.1: `frontend/src/assets/fonts/ApfelGrotezk-OFL.txt`.
+- **Demo video:** footage is a screen recording of this application; narration is synthetic speech from the `edge-tts` package (Microsoft Edge neural voice); the background music bed is generated from sine tones with FFmpeg.
+- **Dependencies** keep their own licences (see the list above and each package's own licence file). Notably praat-parselmouth is GPL-3.0 and PyMuPDF is AGPL-3.0.
+
