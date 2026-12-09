@@ -145,7 +145,7 @@ await pause(500)
 await click(see)
 await page.getByTestId('result-label').waitFor()
 mark('result')
-await pause(9000)
+await pause(9000)                                      // the score and classification stay on screen
 mark('end')
 
 await cdp.send('Page.stopScreencast')
