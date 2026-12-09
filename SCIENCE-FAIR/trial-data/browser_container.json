@@ -1,0 +1,494 @@
+{
+  "rows": [
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Microsoft Edge 158.0.4370.61",
+      "device": "Desktop 1280x900",
+      "input": "microphone permission denied",
+      "expected": "plain-language explanation of how to allow the microphone; the button stays available to try again; nothing recorded",
+      "observed": "explanation shown; retry button present",
+      "seconds": null,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Microsoft Edge 158.0.4370.61",
+      "device": "Desktop 1280x900",
+      "input": "voice step opened",
+      "expected": "exact required instruction sentence shown",
+      "observed": "exact sentence present",
+      "seconds": null,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Microsoft Edge 158.0.4370.61",
+      "device": "Desktop 1280x900",
+      "input": "countdown, recording 1/3",
+      "expected": "visible 3-2-1 countdown, then recording begins immediately at zero",
+      "observed": "digits seen 1; recording began 3128 ms after pressing Begin",
+      "seconds": 3.13,
+      "pass": true,
+      "notes": "expected about 3000 ms plus UI overhead"
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Microsoft Edge 158.0.4370.61",
+      "device": "Desktop 1280x900",
+      "input": "recording 1/3 (fake microphone, synthetic vowel)",
+      "expected": "continuous recording that stops automatically at 10 s; playback offered",
+      "observed": "stopped after 9984 ms; recorded media duration 9.90 s; playback present=true",
+      "seconds": 9.98,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Microsoft Edge 158.0.4370.61",
+      "device": "Desktop 1280x900",
+      "input": "countdown, recording 2/3",
+      "expected": "visible 3-2-1 countdown, then recording begins immediately at zero",
+      "observed": "digits seen 1; recording began 3424 ms after pressing Begin",
+      "seconds": 3.42,
+      "pass": true,
+      "notes": "expected about 3000 ms plus UI overhead"
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Microsoft Edge 158.0.4370.61",
+      "device": "Desktop 1280x900",
+      "input": "recording 2/3 (fake microphone, synthetic vowel)",
+      "expected": "continuous recording that stops automatically at 10 s; playback offered",
+      "observed": "stopped after 10057 ms; recorded media duration 9.90 s; playback present=true",
+      "seconds": 10.06,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Microsoft Edge 158.0.4370.61",
+      "device": "Desktop 1280x900",
+      "input": "countdown, recording 3/3",
+      "expected": "visible 3-2-1 countdown, then recording begins immediately at zero",
+      "observed": "digits seen 1; recording began 3405 ms after pressing Begin",
+      "seconds": 3.4,
+      "pass": true,
+      "notes": "expected about 3000 ms plus UI overhead"
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Microsoft Edge 158.0.4370.61",
+      "device": "Desktop 1280x900",
+      "input": "recording 3/3 (fake microphone, synthetic vowel)",
+      "expected": "continuous recording that stops automatically at 10 s; playback offered",
+      "observed": "stopped after 10056 ms; recorded media duration 9.90 s; playback present=true",
+      "seconds": 10.06,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Microsoft Edge 158.0.4370.61",
+      "device": "Desktop 1280x900",
+      "input": "three recording sessions",
+      "expected": "no console errors",
+      "observed": "none",
+      "seconds": null,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Microsoft Edge 158.0.4370.61",
+      "device": "Desktop 1280x900",
+      "input": "complete assessment, drawing_blue_on_white.png",
+      "expected": "voice → drawing → review → results with three separate sections, contribution statement, disclaimers",
+      "observed": "sections present=true; combined-output weighting explained=true; disclaimers present=true; picture preview 0.1 s; ink colour kept (mean ink RGB 31,79,209, blue>red=true); analysis request 4.1 s; console errors 0",
+      "seconds": 4.09,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Microsoft Edge 158.0.4370.61",
+      "device": "Desktop 1280x900",
+      "input": "complete assessment, drawing_blue_on_white.pdf",
+      "expected": "voice → drawing → review → results with three separate sections, contribution statement, disclaimers",
+      "observed": "sections present=true; combined-output weighting explained=true; disclaimers present=true; picture preview 0.3 s; ink colour kept (mean ink RGB 72,111,217, blue>red=true); analysis request 3.6 s; console errors 0",
+      "seconds": 3.6,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Microsoft Edge 158.0.4370.61",
+      "device": "Mobile emulation 390x844 (touch, Android UA) — NOT a physical phone",
+      "input": "complete assessment, phone_photo_large.jpg",
+      "expected": "voice → drawing → review → results with three separate sections, contribution statement, disclaimers",
+      "observed": "sections present=true; combined-output weighting explained=true; disclaimers present=true; picture preview 0.9 s (photo was shrunk in the browser); ink colour kept (mean ink RGB 146,164,207, blue>red=true); analysis request 4.0 s; console errors 0",
+      "seconds": 4,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Microsoft Edge 158.0.4370.61",
+      "device": "Desktop 1280x900",
+      "input": "upload not_an_image.png",
+      "expected": "refused with a plain explanation",
+      "observed": "no preview; message: Please upload a PDF, PNG or JPEG file.",
+      "seconds": null,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Microsoft Edge 158.0.4370.61",
+      "device": "Desktop 1280x900",
+      "input": "upload oversize_6mb.png",
+      "expected": "refused: over the 4 MB limit",
+      "observed": "no preview; message: That file is larger than 4 MB. We could not make it small enough. Please try a photograph at a lower resolution.",
+      "seconds": null,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Microsoft Edge 158.0.4370.61",
+      "device": "Desktop 1280x900",
+      "input": "upload blank_white.png",
+      "expected": "refused: no drawing found",
+      "observed": "no preview; message: We could not find a drawing on that page. Please check the scan is not blank and the pen or pencil line is dark enough, then try again.",
+      "seconds": null,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Microsoft Edge 158.0.4370.61",
+      "device": "Desktop 1280x900",
+      "input": "upload empty.png",
+      "expected": "refused",
+      "observed": "no preview; message: The file was empty. Please try again.",
+      "seconds": null,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Microsoft Edge 158.0.4370.61",
+      "device": "Window 375x812",
+      "input": "home, assessment, research, resources, privacy pages",
+      "expected": "no horizontal scrolling at any width",
+      "observed": "no overflow on all 5 pages",
+      "seconds": null,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Microsoft Edge 158.0.4370.61",
+      "device": "Window 768x1024",
+      "input": "home, assessment, research, resources, privacy pages",
+      "expected": "no horizontal scrolling at any width",
+      "observed": "no overflow on all 5 pages",
+      "seconds": null,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Microsoft Edge 158.0.4370.61",
+      "device": "Window 1280x900",
+      "input": "home, assessment, research, resources, privacy pages",
+      "expected": "no horizontal scrolling at any width",
+      "observed": "no overflow on all 5 pages",
+      "seconds": null,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Microsoft Edge 158.0.4370.61",
+      "device": "Window 1920x1080",
+      "input": "home, assessment, research, resources, privacy pages",
+      "expected": "no horizontal scrolling at any width",
+      "observed": "no overflow on all 5 pages",
+      "seconds": null,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Google Chrome 158.0.8127.108",
+      "device": "Desktop 1280x900",
+      "input": "microphone permission denied",
+      "expected": "plain-language explanation of how to allow the microphone; the button stays available to try again; nothing recorded",
+      "observed": "explanation shown; retry button present",
+      "seconds": null,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Google Chrome 158.0.8127.108",
+      "device": "Desktop 1280x900",
+      "input": "voice step opened",
+      "expected": "exact required instruction sentence shown",
+      "observed": "exact sentence present",
+      "seconds": null,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Google Chrome 158.0.8127.108",
+      "device": "Desktop 1280x900",
+      "input": "countdown, recording 1/3",
+      "expected": "visible 3-2-1 countdown, then recording begins immediately at zero",
+      "observed": "digits seen 1; recording began 3423 ms after pressing Begin",
+      "seconds": 3.42,
+      "pass": true,
+      "notes": "expected about 3000 ms plus UI overhead"
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Google Chrome 158.0.8127.108",
+      "device": "Desktop 1280x900",
+      "input": "recording 1/3 (fake microphone, synthetic vowel)",
+      "expected": "continuous recording that stops automatically at 10 s; playback offered",
+      "observed": "stopped after 10059 ms; recorded media duration 9.90 s; playback present=true",
+      "seconds": 10.06,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Google Chrome 158.0.8127.108",
+      "device": "Desktop 1280x900",
+      "input": "countdown, recording 2/3",
+      "expected": "visible 3-2-1 countdown, then recording begins immediately at zero",
+      "observed": "digits seen 1; recording began 3404 ms after pressing Begin",
+      "seconds": 3.4,
+      "pass": true,
+      "notes": "expected about 3000 ms plus UI overhead"
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Google Chrome 158.0.8127.108",
+      "device": "Desktop 1280x900",
+      "input": "recording 2/3 (fake microphone, synthetic vowel)",
+      "expected": "continuous recording that stops automatically at 10 s; playback offered",
+      "observed": "stopped after 10058 ms; recorded media duration 9.90 s; playback present=true",
+      "seconds": 10.06,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Google Chrome 158.0.8127.108",
+      "device": "Desktop 1280x900",
+      "input": "countdown, recording 3/3",
+      "expected": "visible 3-2-1 countdown, then recording begins immediately at zero",
+      "observed": "digits seen 1; recording began 3408 ms after pressing Begin",
+      "seconds": 3.41,
+      "pass": true,
+      "notes": "expected about 3000 ms plus UI overhead"
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Google Chrome 158.0.8127.108",
+      "device": "Desktop 1280x900",
+      "input": "recording 3/3 (fake microphone, synthetic vowel)",
+      "expected": "continuous recording that stops automatically at 10 s; playback offered",
+      "observed": "stopped after 10016 ms; recorded media duration 9.90 s; playback present=true",
+      "seconds": 10.02,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Google Chrome 158.0.8127.108",
+      "device": "Desktop 1280x900",
+      "input": "three recording sessions",
+      "expected": "no console errors",
+      "observed": "none",
+      "seconds": null,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Google Chrome 158.0.8127.108",
+      "device": "Desktop 1280x900",
+      "input": "complete assessment, drawing_blue_on_white.png",
+      "expected": "voice → drawing → review → results with three separate sections, contribution statement, disclaimers",
+      "observed": "sections present=true; combined-output weighting explained=true; disclaimers present=true; picture preview 0.2 s; ink colour kept (mean ink RGB 31,79,209, blue>red=true); analysis request 3.6 s; console errors 0",
+      "seconds": 3.58,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Google Chrome 158.0.8127.108",
+      "device": "Desktop 1280x900",
+      "input": "complete assessment, drawing_blue_on_white.pdf",
+      "expected": "voice → drawing → review → results with three separate sections, contribution statement, disclaimers",
+      "observed": "sections present=true; combined-output weighting explained=true; disclaimers present=true; picture preview 0.2 s; ink colour kept (mean ink RGB 72,111,217, blue>red=true); analysis request 4.1 s; console errors 0",
+      "seconds": 4.1,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Google Chrome 158.0.8127.108",
+      "device": "Mobile emulation 390x844 (touch, Android UA) — NOT a physical phone",
+      "input": "complete assessment, phone_photo_large.jpg",
+      "expected": "voice → drawing → review → results with three separate sections, contribution statement, disclaimers",
+      "observed": "sections present=true; combined-output weighting explained=true; disclaimers present=true; picture preview 0.9 s (photo was shrunk in the browser); ink colour kept (mean ink RGB 146,164,207, blue>red=true); analysis request 4.1 s; console errors 0",
+      "seconds": 4.11,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Google Chrome 158.0.8127.108",
+      "device": "Desktop 1280x900",
+      "input": "upload not_an_image.png",
+      "expected": "refused with a plain explanation",
+      "observed": "no preview; message: Please upload a PDF, PNG or JPEG file.",
+      "seconds": null,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Google Chrome 158.0.8127.108",
+      "device": "Desktop 1280x900",
+      "input": "upload oversize_6mb.png",
+      "expected": "refused: over the 4 MB limit",
+      "observed": "no preview; message: That file is larger than 4 MB. We could not make it small enough. Please try a photograph at a lower resolution.",
+      "seconds": null,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Google Chrome 158.0.8127.108",
+      "device": "Desktop 1280x900",
+      "input": "upload blank_white.png",
+      "expected": "refused: no drawing found",
+      "observed": "no preview; message: We could not find a drawing on that page. Please check the scan is not blank and the pen or pencil line is dark enough, then try again.",
+      "seconds": null,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Google Chrome 158.0.8127.108",
+      "device": "Desktop 1280x900",
+      "input": "upload empty.png",
+      "expected": "refused",
+      "observed": "no preview; message: The file was empty. Please try again.",
+      "seconds": null,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Google Chrome 158.0.8127.108",
+      "device": "Window 375x812",
+      "input": "home, assessment, research, resources, privacy pages",
+      "expected": "no horizontal scrolling at any width",
+      "observed": "no overflow on all 5 pages",
+      "seconds": null,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Google Chrome 158.0.8127.108",
+      "device": "Window 768x1024",
+      "input": "home, assessment, research, resources, privacy pages",
+      "expected": "no horizontal scrolling at any width",
+      "observed": "no overflow on all 5 pages",
+      "seconds": null,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Google Chrome 158.0.8127.108",
+      "device": "Window 1280x900",
+      "input": "home, assessment, research, resources, privacy pages",
+      "expected": "no horizontal scrolling at any width",
+      "observed": "no overflow on all 5 pages",
+      "seconds": null,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Google Chrome 158.0.8127.108",
+      "device": "Window 1920x1080",
+      "input": "home, assessment, research, resources, privacy pages",
+      "expected": "no horizontal scrolling at any width",
+      "observed": "no overflow on all 5 pages",
+      "seconds": null,
+      "pass": true,
+      "notes": ""
+    }
+  ],
+  "timings": [
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Microsoft Edge",
+      "device": "Desktop 1280x900",
+      "file": "drawing_blue_on_white.png",
+      "analysis_s": 4.09,
+      "preview_s": 0.1
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Microsoft Edge",
+      "device": "Desktop 1280x900",
+      "file": "drawing_blue_on_white.pdf",
+      "analysis_s": 3.6,
+      "preview_s": 0.31
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Microsoft Edge",
+      "device": "Mobile emulation 390x844 (touch, Android UA) — NOT a physical phone",
+      "file": "phone_photo_large.jpg",
+      "analysis_s": 4,
+      "preview_s": 0.86
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Google Chrome",
+      "device": "Desktop 1280x900",
+      "file": "drawing_blue_on_white.png",
+      "analysis_s": 3.58,
+      "preview_s": 0.18
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Google Chrome",
+      "device": "Desktop 1280x900",
+      "file": "drawing_blue_on_white.pdf",
+      "analysis_s": 4.1,
+      "preview_s": 0.2
+    },
+    {
+      "environment": "Docker container stillwell:v3 on localhost (Windows 11)",
+      "browser": "Google Chrome",
+      "device": "Mobile emulation 390x844 (touch, Android UA) — NOT a physical phone",
+      "file": "phone_photo_large.jpg",
+      "analysis_s": 4.11,
+      "preview_s": 0.94
+    }
+  ]
+}

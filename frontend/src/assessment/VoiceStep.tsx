@@ -22,7 +22,7 @@ export default function VoiceStep({ go, health }: StepProps) {
   }, [saved, adopt])
 
   const unavailable = health && !health.voice.available && health.status !== 'loading'
-  const heading = <h1 id="step-heading" tabIndex={-1} className="text-[clamp(2rem,4vw+0.5rem,2.9rem)] outline-none">Voice assessment</h1>
+  const heading = <h1 id="step-heading" tabIndex={-1} className="step-title outline-none">Voice assessment</h1>
 
   const continueBtn = (
     <button type="button" className="btn btn-lg" onClick={() => { if (take) { setTake(take); resetResults(); go('drawing') } }}>Continue</button>
@@ -42,7 +42,7 @@ export default function VoiceStep({ go, health }: StepProps) {
               <p className="mt-1">You can skip it and do the hand movement assessment instead.</p></div>
           )}
 
-          <ol className="mt-8 list-decimal space-y-3 pl-6 marker:font-semibold marker:text-accent">
+          <ol className="steps mt-8">
             <li>Position your microphone comfortably near you.</li>
             <li>Press &ldquo;Begin recording&rdquo; when you are ready. A 3, 2, 1 countdown follows.</li>
             <li>Take a comfortable breath before the countdown ends.</li>
@@ -82,14 +82,14 @@ export default function VoiceStep({ go, health }: StepProps) {
         <>
           {heading}
           <p className="mt-6 flex items-center gap-3 text-lg" role="status">
-            <span className="inline-block h-3 w-3 rounded-full bg-accent" aria-hidden />
+            <span className="inline-block h-3 w-3 bg-accent" aria-hidden />
             <strong>Microphone ready.</strong>
             <span className="text-soft">{level > 0.01 ? 'We can hear you.' : 'Make a sound to check it is working.'}</span>
           </p>
-          <div className="mt-4"><Waveform analyser={rec.analyser} height={90} /></div>
+          <div className="mt-4"><Waveform analyser={rec.analyser} height={130} /></div>
           <p className="mt-4 text-soft">This level display is only for checking the microphone. Nothing is being recorded yet. Press the button when you are comfortable, then take a breath.</p>
           {rec.processing && (rec.processing.agc || rec.processing.ns || rec.processing.ec) && (
-            <p className="mt-3 text-soft">Your browser kept some automatic sound processing switched on. That is fine; it is noted in the research details.</p>
+            <p className="mt-3 text-soft">Your browser kept some automatic sound processing switched on. You can still record; it may change how the sound measures.</p>
           )}
           <div className="mt-8 flex flex-wrap items-center gap-6">
             <button type="button" className="btn btn-lg" onClick={rec.begin}>Begin recording</button>
@@ -103,11 +103,11 @@ export default function VoiceStep({ go, health }: StepProps) {
           <h1 className="sr-only">Voice assessment: countdown</h1>
           <div>
             <p className="mx-auto max-w-xl text-lg text-soft">{INSTRUCTION}</p>
-            <div className="relative mx-auto mt-6 grid h-56 place-items-center" aria-hidden>
+            <div className="relative mx-auto mt-6 grid h-72 place-items-center" aria-hidden>
               <AnimatePresence mode="popLayout">
                 <motion.span
                   key={count}
-                  className="font-serif text-[9rem] leading-none text-accent"
+                  className="text-[clamp(10rem,28vw,17rem)] font-medium leading-none tracking-[-0.05em] text-accent"
                   initial={reduce ? false : { opacity: 0, scale: 0.85 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 1.1 }}
@@ -123,16 +123,16 @@ export default function VoiceStep({ go, health }: StepProps) {
       {state === 'recording' && (
         <div className="min-h-[26rem] text-center">
           <h1 className="sr-only">Voice assessment: recording</h1>
-          <p className="flex items-center justify-center gap-3 text-xl font-semibold" role="presentation">
+          <p className="flex items-center justify-center gap-3 text-xl font-bold" role="presentation">
             <span className="inline-block h-4 w-4 rounded-full bg-[var(--danger)]" aria-hidden /> Recording
           </p>
-          <p className="font-serif text-[7rem] leading-none text-accent tabular-nums" aria-hidden>{elapsed < 1 ? 'START' : Math.floor(elapsed)}</p>
-          <p className="mt-1 font-serif text-3xl tabular-nums text-soft" aria-hidden>{elapsed.toFixed(1)} of {RECORD_SECONDS} seconds</p>
-          <div className="mt-6 text-left"><Waveform analyser={rec.analyser} height={120} /></div>
-          <div className="mt-4 h-3 w-full bg-wash" role="progressbar" aria-label="Recording progress" aria-valuemin={0} aria-valuemax={RECORD_SECONDS} aria-valuenow={Math.round(elapsed)}>
+          <p className="mt-2 text-[clamp(5rem,14vw,8rem)] font-medium leading-none tracking-[-0.04em] text-accent tabular-nums" aria-hidden>{elapsed < 1 ? 'START' : Math.floor(elapsed)}</p>
+          <p className="mt-2 font-mono text-lg tabular-nums text-soft" aria-hidden>{elapsed.toFixed(1)} of {RECORD_SECONDS} seconds</p>
+          <div className="mt-6 text-left"><Waveform analyser={rec.analyser} height={210} seconds={RECORD_SECONDS} /></div>
+          <div className="mt-3 h-2 w-full bg-wash" role="progressbar" aria-label="Recording progress" aria-valuemin={0} aria-valuemax={RECORD_SECONDS} aria-valuenow={Math.round(elapsed)}>
             <div className="h-full bg-accent" style={{ width: `${(elapsed / RECORD_SECONDS) * 100}%` }} />
           </div>
-          <p className="mt-6 text-2xl font-semibold">Keep saying &ldquo;ahhh&rdquo; continuously.</p>
+          <p className="mt-6 text-3xl font-medium">Keep saying &ldquo;ahhh&rdquo; continuously.</p>
           <button type="button" className="btn btn-quiet mt-6" onClick={rec.cancel}>Stop and cancel</button>
         </div>
       )}

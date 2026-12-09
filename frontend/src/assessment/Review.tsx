@@ -1,4 +1,3 @@
-import { describeFusion } from '../lib/fusion'
 import { useAssessment } from './state'
 import type { StepProps } from './AssessmentPage'
 
@@ -11,14 +10,14 @@ export default function Review({ go, health }: StepProps) {
   ]
   return (
     <div>
-      <h1 id="step-heading" tabIndex={-1} className="text-[clamp(2rem,4vw+0.5rem,2.9rem)] outline-none">Review</h1>
+      <h1 id="step-heading" tabIndex={-1} className="step-title outline-none">Review</h1>
       <p className="lede mt-5">Check what you are about to submit. You can go back and replace either one.</p>
       <ul className="mt-8 list-none p-0">
         {rows.map((r) => (
           <li key={r.key} className="grid gap-3 border-t border-rule py-6 sm:grid-cols-[1fr_auto] sm:items-center">
             <div>
               <h2 className="text-2xl">{r.label}</h2>
-              <p className="mt-1"><strong>{r.done ? 'Completed' : 'Not completed'}.</strong> <span className="break-all text-soft">{r.detail}</span></p>
+              <p className="mt-1"><strong>{r.done ? 'Completed' : 'Not completed'}.</strong> <span className="text-soft [overflow-wrap:anywhere]">{r.detail}</span></p>
               {!r.done && r.unavailable && <p className="mt-1 text-soft">This assessment is currently unavailable on this server.</p>}
             </div>
             <button type="button" className="btn btn-quiet" onClick={() => go(r.edit)}>{r.done ? 'Replace' : 'Complete this'}</button>
@@ -26,8 +25,8 @@ export default function Review({ go, health }: StepProps) {
         ))}
       </ul>
       {!ready && <div className="notice mt-4"><p>Please complete at least one assessment to see results.</p></div>}
-      {ready && !(take && drawing) && <div className="notice mt-4"><p>Only one assessment is complete. You will see a result for that one, but <strong>no combined result</strong>, because that needs both.</p></div>}
-      {take && drawing && <div className="notice mt-4"><p>With both, you will see three results: voice, hand movement, and {describeFusion(fusion)}.</p></div>}
+      {take && !drawing && fusion?.voice_weight === 0 && <div className="notice notice-warn mt-4"><p><strong>Add a drawing to get a result.</strong> In this version the result is based on the drawing, so a voice recording on its own does not produce one.</p></div>}
+      {drawing && <div className="notice mt-4"><p>You will see one result{fusion?.voice_weight === 0 ? ', based on your drawing' : ''}.</p></div>}
       <div className="mt-8 flex flex-wrap gap-4 border-t border-rule pt-8">
         <button type="button" className="btn btn-lg" disabled={!ready} onClick={() => { startAnalysis(); go('analysis') }}>Analyze my submission</button>
       </div>

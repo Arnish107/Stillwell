@@ -1,6 +1,37 @@
-# Test report (version 3.0: notebook 8 pipeline, C = 0.03, validation-selected fusion weight)
+# Test report (version 4 redesign; model version 3.0: notebook 8 pipeline, C = 0.03, validation-selected fusion weight)
 
 Run 2026-12-06/07 on Windows 11 (Python 3.14.4, Node 24, TensorFlow 2.22, Microsoft Edge/Chromium driven by Playwright), then in Docker (Debian, Python 3.12, TensorFlow 2.20) and on a Vercel preview. Everything listed as passing was actually run. Section 10 lists what was **not** tested. The version 1 report is preserved in `backups/v1/TEST-REPORT.md`.
+
+## 0a. Version 5: green and beige, simpler result page, production
+
+Frontend only; section 0 describes version 4.
+
+| Check | Observed |
+|---|---|
+| Typecheck, lint, build | clean |
+| Backend tests; backend and model file hashes | 42 passed; unchanged |
+| Browser checks, Chrome and Playwright WebKit | 244 of 244 passed |
+| `stillwell:v5` | predictions identical to the v3 container; 41 of 41 API trials, mean 3.1 s; Trivy 74 Critical/High, 0 fixable |
+| Production `https://stillwell-ten.vercel.app` (public) | JS and CSS match the tested build; three MP3 + PNG pairs give the same voice, drawing and combined scores as before (8.1 to 9.6 s); drawing-to-result run in Chrome and WebKit with no console errors |
+
+## 0. Version 4: visual redesign (frontend only)
+
+Sections 1 to 10 below describe version 3. The server code, models and fusion file are unchanged (16 files, identical SHA-256 before and after).
+
+| Check | Observed |
+|---|---|
+| Typecheck, lint, build, `npm audit` | clean; 0 vulnerabilities |
+| Backend tests | 42 passed |
+| Same three MP3 + PNG pairs, old app vs new | identical on the local server; v3 and v4 containers identical to each other (they differ from Windows only past the 12th decimal of the voice measurements); voice, drawing and combined scores on the Vercel preview equal the old app's |
+| Browser checks (`tests/trials/redesign_check.mjs`) | 236 of 236 passed: Chrome and Playwright WebKit 27.2, desktop 1366x860 and emulated mobile 390x844; 146 of 146 in Chrome against the v4 container |
+| What those cover | all pages (sideways scroll, clipped text, console errors), story stage buttons, companion placement and off switch, reduced motion. Chrome: axe, countdown, 10 s auto-stop, playback, retry, voice + drawing, voice only. Both engines: PDF and large photo uploads, bad file. **Recording was not exercised in WebKit** |
+| Animation library made to throw | homepage renders complete, stage buttons work, no page errors |
+| Lighthouse, local server with gzip, mobile / desktop | performance: home 99 / 100, assessment 94 / 100, research 99 / 100; accessibility, best practices, SEO 100. Without compression mobile was 73 to 85; the Vercel preview sends Brotli |
+| Docker `stillwell:v4` API trials | 41 of 41 (test rate limit 1000/min); mean 3.0 s, max 3.4 s; temporary folder empty |
+| Trivy, `stillwell:v4` | 74 Critical/High (36 distinct), 0 fixable, as in v3 |
+| Vercel preview `https://stillwell-icvh2zqn9-webworkscollective887-6611s-projects.vercel.app` | signed-out requests 302 to Vercel login; live JS and CSS byte-identical to the tested build; API trials 39 passed, 1 not testable, 1 "failed" (empty request: a real empty POST returns the correct 400, so this is the test tool); mean 8.9 s, 7.4 to 10.7 s (slower than the 6.6 s measured for v3; cause not investigated) |
+
+Not tested: real Safari, Firefox, a physical phone or camera, real voices, screen readers, people with tremor, and the live preview in a signed-in browser.
 
 ## 1. Requirement-by-requirement evidence
 

@@ -1,0 +1,7 @@
+{
+  "name": "stillwell-video",
+  "private": true,
+  "type": "module",
+  "description": "Records and edits the Stillwell demonstration video (see README.md)",
+  "dependencies": { "playwright-core": "1.65.2" }
+}

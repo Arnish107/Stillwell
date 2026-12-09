@@ -1,0 +1,220 @@
+{
+  "voice_C_comparison": {
+    "0.01": {
+      "n": 42,
+      "accuracy": 0.7143,
+      "accuracy_95ci_wilson": [
+        0.5643,
+        0.8283
+      ],
+      "sensitivity": 0.6333,
+      "specificity": 0.9167,
+      "precision": 0.95,
+      "f1": 0.76,
+      "balanced_accuracy": 0.775,
+      "confusion_matrix": {
+        "tn": 11,
+        "fp": 1,
+        "fn": 11,
+        "tp": 19,
+        "note": "rows=true [healthy, parkinson], cols=predicted"
+      },
+      "class_counts": {
+        "healthy": 12,
+        "parkinson": 30
+      },
+      "majority_class_baseline_accuracy": 0.7143
+    },
+    "0.03": {
+      "n": 42,
+      "accuracy": 0.7381,
+      "accuracy_95ci_wilson": [
+        0.5893,
+        0.847
+      ],
+      "sensitivity": 0.6667,
+      "specificity": 0.9167,
+      "precision": 0.9524,
+      "f1": 0.7843,
+      "balanced_accuracy": 0.7917,
+      "confusion_matrix": {
+        "tn": 11,
+        "fp": 1,
+        "fn": 10,
+        "tp": 20,
+        "note": "rows=true [healthy, parkinson], cols=predicted"
+      },
+      "class_counts": {
+        "healthy": 12,
+        "parkinson": 30
+      },
+      "majority_class_baseline_accuracy": 0.7143
+    },
+    "note": "C=0.01 is selected in this environment; C=0.03 is what the notebook's recorded run selected (different scikit-learn fold assignment). Both are nearly tied in cross-validation."
+  },
+  "wave_baseline_test": {
+    "n": 174,
+    "accuracy": 0.9483,
+    "accuracy_95ci_wilson": [
+      0.9046,
+      0.9726
+    ],
+    "sensitivity": 0.9647,
+    "specificity": 0.9326,
+    "precision": 0.9318,
+    "f1": 0.948,
+    "balanced_accuracy": 0.9486,
+    "confusion_matrix": {
+      "tn": 83,
+      "fp": 6,
+      "fn": 3,
+      "tp": 82,
+      "note": "rows=true [healthy, parkinson], cols=predicted"
+    },
+    "class_counts": {
+      "healthy": 89,
+      "parkinson": 85
+    },
+    "majority_class_baseline_accuracy": 0.5115
+  },
+  "wave_by_ink_colour": {
+    "blue_ink_images": {
+      "n": 89,
+      "accuracy": 0.9775,
+      "accuracy_95ci_wilson": [
+        0.9217,
+        0.9938
+      ],
+      "sensitivity": 0.9545,
+      "specificity": 1.0,
+      "precision": 1.0,
+      "f1": 0.9767,
+      "balanced_accuracy": 0.9773,
+      "confusion_matrix": {
+        "tn": 45,
+        "fp": 0,
+        "fn": 2,
+        "tp": 42,
+        "note": "rows=true [healthy, parkinson], cols=predicted"
+      },
+      "class_counts": {
+        "healthy": 45,
+        "parkinson": 44
+      },
+      "majority_class_baseline_accuracy": 0.5056
+    },
+    "gray_pencil_images": {
+      "n": 85,
+      "accuracy": 0.9176,
+      "accuracy_95ci_wilson": [
+        0.8396,
+        0.9595
+      ],
+      "sensitivity": 0.9756,
+      "specificity": 0.8636,
+      "precision": 0.8696,
+      "f1": 0.9195,
+      "balanced_accuracy": 0.9196,
+      "confusion_matrix": {
+        "tn": 38,
+        "fp": 6,
+        "fn": 1,
+        "tp": 40,
+        "note": "rows=true [healthy, parkinson], cols=predicted"
+      },
+      "class_counts": {
+        "healthy": 44,
+        "parkinson": 41
+      },
+      "majority_class_baseline_accuracy": 0.5176
+    },
+    "share_blue_by_class_in_all_images": {
+      "healthy": 0.455,
+      "parkinson": 0.473
+    }
+  },
+  "wave_paper_tint_sensitivity_blue_images": {
+    "n_blue_test_images": 89,
+    "as_trained": {
+      "n": 89,
+      "accuracy": 0.9775,
+      "accuracy_95ci_wilson": [
+        0.9217,
+        0.9938
+      ],
+      "sensitivity": 0.9545,
+      "specificity": 1.0,
+      "precision": 1.0,
+      "f1": 0.9767,
+      "balanced_accuracy": 0.9773,
+      "confusion_matrix": {
+        "tn": 45,
+        "fp": 0,
+        "fn": 2,
+        "tp": 42,
+        "note": "rows=true [healthy, parkinson], cols=predicted"
+      },
+      "class_counts": {
+        "healthy": 45,
+        "parkinson": 44
+      },
+      "majority_class_baseline_accuracy": 0.5056
+    },
+    "paper_neutralised_to_white": {
+      "n": 89,
+      "accuracy": 0.9663,
+      "accuracy_95ci_wilson": [
+        0.9055,
+        0.9885
+      ],
+      "sensitivity": 0.9545,
+      "specificity": 0.9778,
+      "precision": 0.9767,
+      "f1": 0.9655,
+      "balanced_accuracy": 0.9662,
+      "confusion_matrix": {
+        "tn": 44,
+        "fp": 1,
+        "fn": 2,
+        "tp": 42,
+        "note": "rows=true [healthy, parkinson], cols=predicted"
+      },
+      "class_counts": {
+        "healthy": 45,
+        "parkinson": 44
+      },
+      "majority_class_baseline_accuracy": 0.5056
+    },
+    "share_predictions_changed": 0.034,
+    "predicted_parkinson_share_before_after": [
+      0.472,
+      0.483
+    ],
+    "note": "Training pictures of blue ink sit on a bluish background. Users are asked for blue on WHITE paper, so this approximates that shift. It does not use real photographs of blue on white."
+  },
+  "wave_page_margin_experiment": {
+    "n": 174,
+    "as_trained_accuracy": 0.9483,
+    "own_paper_tone_drawing_40pct_of_width": {
+      "whole_page_squashed_accuracy": 0.5115,
+      "trimmed_to_drawing_accuracy": 0.931
+    },
+    "own_paper_tone_drawing_60pct_of_width": {
+      "whole_page_squashed_accuracy": 0.6494,
+      "trimmed_to_drawing_accuracy": 0.9253
+    },
+    "white_page_drawing_40pct_of_width": {
+      "whole_page_squashed_accuracy": 0.5575,
+      "trimmed_to_drawing_accuracy": 0.8908
+    },
+    "white_page_drawing_60pct_of_width": {
+      "whole_page_squashed_accuracy": 0.6379,
+      "trimmed_to_drawing_accuracy": 0.8908
+    }
+  },
+  "wave_colour_only_baseline": {
+    "five_fold_accuracy": 0.595,
+    "chance": 0.5,
+    "note": "A classifier that sees four colour/brightness numbers and no shape at all."
+  }
+}

@@ -51,7 +51,7 @@ export default function DrawingStep({ go, health }: StepProps) {
 
   return (
     <div>
-      <h1 id="step-heading" tabIndex={-1} className="text-[clamp(2rem,4vw+0.5rem,2.9rem)] outline-none">Hand movement assessment</h1>
+      <h1 id="step-heading" tabIndex={-1} className="step-title outline-none">Hand movement assessment</h1>
       <p className="lede mt-5">You will draw a wave on paper, photograph or scan it, and upload the picture.</p>
 
       {unavailable && (
@@ -69,7 +69,7 @@ export default function DrawingStep({ go, health }: StepProps) {
 
       <section className="mt-10" aria-labelledby="need-h">
         <h2 id="need-h" className="text-2xl">What you will need</h2>
-        <ul className="mt-3 list-disc space-y-2 pl-6 marker:text-accent">
+        <ul className="ticks mt-3">
           <li>A plain, unlined white sheet of paper.</li>
           <li>A blue colored pencil or blue crayon.</li>
           <li>A smartphone camera or scanner.</li>
@@ -83,7 +83,7 @@ export default function DrawingStep({ go, health }: StepProps) {
         </figure>
         <div>
           <h2 id="how-h" className="text-2xl">Drawing instructions</h2>
-          <ol className="mt-3 list-decimal space-y-3 pl-6 marker:font-semibold marker:text-accent">
+          <ol className="steps mt-3">
             <li>Place the white sheet of paper on a flat surface.</li>
             <li>Use a blue colored pencil or blue crayon to draw the wave pattern shown here.</li>
             <li>Draw naturally at a comfortable pace without intentionally correcting irregularities in the wave.</li>
@@ -96,7 +96,7 @@ export default function DrawingStep({ go, health }: StepProps) {
 
       <section className="mt-10 border-t border-rule pt-8" aria-labelledby="photo-h">
         <h2 id="photo-h" className="text-2xl">Taking a good photograph</h2>
-        <ul className="mt-3 list-disc space-y-2 pl-6 marker:text-accent">
+        <ul className="ticks mt-3 sm:grid sm:grid-cols-2 sm:gap-x-6">
           <li>Use good, even lighting.</li>
           <li>Avoid shadows covering the drawing.</li>
           <li>Hold the camera directly above the paper.</li>

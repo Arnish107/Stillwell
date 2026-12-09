@@ -1,0 +1,4 @@
+version,MDVP:Jitter(%),MDVP:Shimmer,HNR
+original WAV,0.00794,0.06639,18.93101
+MP3 192k,0.00794,0.06637,18.96645
+Opus 32k then MP3 (browser path),0.00795,0.0676,17.60311

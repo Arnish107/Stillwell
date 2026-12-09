@@ -1,0 +1,180 @@
+{
+  "Majority class": {},
+  "Current model (LR, C=0.03)": {},
+  "Logistic regression (tuned)": {
+    "cols__name": [
+      "all13",
+      "no_duplicates11",
+      "app_compatible10",
+      "core4"
+    ],
+    "clf__C": [
+      "0.003",
+      "0.01",
+      "0.03",
+      "0.1",
+      "0.3",
+      "1"
+    ],
+    "clf__l1_ratio": [
+      "0",
+      "1"
+    ],
+    "clf__class_weight": [
+      "None",
+      "balanced"
+    ]
+  },
+  "SVM (linear)": {
+    "cols__name": [
+      "all13",
+      "no_duplicates11",
+      "app_compatible10",
+      "core4"
+    ],
+    "clf__C": [
+      "0.003",
+      "0.01",
+      "0.03",
+      "0.1",
+      "1"
+    ],
+    "clf__class_weight": [
+      "None",
+      "balanced"
+    ]
+  },
+  "SVM (RBF)": {
+    "cols__name": [
+      "all13",
+      "no_duplicates11",
+      "app_compatible10",
+      "core4"
+    ],
+    "clf__C": [
+      "0.1",
+      "1",
+      "10",
+      "100"
+    ],
+    "clf__gamma": [
+      "0.01",
+      "0.03",
+      "0.1"
+    ],
+    "clf__class_weight": [
+      "None",
+      "balanced"
+    ]
+  },
+  "Random forest": {
+    "cols__name": [
+      "all13",
+      "app_compatible10"
+    ],
+    "clf__max_depth": [
+      "2",
+      "3",
+      "None"
+    ],
+    "clf__min_samples_leaf": [
+      "3",
+      "10"
+    ],
+    "clf__class_weight": [
+      "None",
+      "balanced"
+    ]
+  },
+  "Gradient boosting": {
+    "cols__name": [
+      "all13",
+      "app_compatible10"
+    ],
+    "clf__balance": [
+      "False",
+      "True"
+    ],
+    "clf__estimator__n_estimators": [
+      "25",
+      "100"
+    ],
+    "clf__estimator__learning_rate": [
+      "0.03",
+      "0.1"
+    ],
+    "clf__estimator__max_depth": [
+      "1",
+      "2"
+    ]
+  },
+  "XGBoost": {
+    "cols__name": [
+      "all13",
+      "app_compatible10"
+    ],
+    "clf__balance": [
+      "False",
+      "True"
+    ],
+    "clf__estimator__n_estimators": [
+      "25",
+      "100"
+    ],
+    "clf__estimator__learning_rate": [
+      "0.03",
+      "0.1"
+    ],
+    "clf__estimator__max_depth": [
+      "1",
+      "2"
+    ],
+    "clf__estimator__reg_lambda": [
+      "1",
+      "10"
+    ]
+  },
+  "K-nearest neighbors": {
+    "cols__name": [
+      "all13",
+      "no_duplicates11",
+      "app_compatible10",
+      "core4"
+    ],
+    "clf__balance": [
+      "False",
+      "True"
+    ],
+    "clf__estimator__n_neighbors": [
+      "3",
+      "5",
+      "9",
+      "15",
+      "25"
+    ],
+    "clf__estimator__weights": [
+      "uniform",
+      "distance"
+    ]
+  },
+  "Small neural network": {
+    "cols__name": [
+      "all13",
+      "app_compatible10"
+    ],
+    "clf__balance": [
+      "False",
+      "True"
+    ],
+    "clf__estimator__hidden_layer_sizes": [
+      "(4,)",
+      "(8,)",
+      "(16,)"
+    ],
+    "clf__estimator__alpha": [
+      "0.1",
+      "1",
+      "3"
+    ]
+  }
+}

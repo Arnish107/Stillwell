@@ -1,43 +1,51 @@
-# Design brief
+# Design brief (version 4: the visual redesign)
+
+The previous green and serif design is preserved on the `main` branch.
 
 ## Concept
-An independent healthcare publication crossed with a quiet research tool: warm paper, one deep green, serif headlines, thin rules, left-aligned text in a two-column editorial rhythm (a heading in the left rail, prose on the right). Calm and plain rather than clinical-blue or product-marketing. The assessment itself drops all site chrome and runs in a single centered column.
+A research instrument written up as an editorial publication. Large grotesque headlines, thin rules, asymmetric twelve-column compositions, square controls, and one recurring object: the grid-paper "plate" that every diagram sits in. The design language follows webworkscollective.com (the owner's studio site); amphi-forum.org and zamp.ai informed composition and scroll storytelling. No code or artwork was copied from any of them.
 
 ## Audience
-Older adults and people with tremor, low vision, reduced dexterity or cognitive difficulty; also parents, teachers and science-fair judges. Everything is sized and worded for the first group.
+Older adults and people with tremor, low vision, reduced dexterity or cognitive difficulty; also parents, teachers and science-fair judges.
 
 ## Colour (CSS variables in `frontend/src/styles.css`)
+Green and beige, requested by the owner after the first blue version.
+
 | Token | Hex | Use | Contrast on `--paper` |
 |---|---|---|---|
-| `--paper` | `#F8F7F3` | page | n/a |
-| `--ink` | `#202D28` | body | 13.4:1 |
-| `--ink-soft` | `#55615B` | secondary text (darker than the suggested `#5F6A64` for margin) | 5.9:1 |
-| `--accent` | `#315C4B` | actions, links, drawn line | 6.9:1 |
-| `--rule` | `#DADFD8` | decorative dividers only | n/a |
-| `--control-border` | `#6F7D75` | form and button outlines | 3.9:1 |
-| `--wash` | `#EEF0EA` | one quiet band for the limitations section and notes | n/a |
-| warning | `#FBF1DC` / `#4E3300` | only for real warnings (service unavailable, unreliable input) | 9.6:1 |
-No gradients, glow, glass, shadows or pastel sections. Recording state is shown by text ("Recording") as well as a dot.
+| `--paper` | `#F5F0E4` | beige page | n/a |
+| `--warm` | `#FBF8F0` | one lighter band | n/a |
+| `--accent-soft` | `#DBE5D0` | invitation band, selection | n/a |
+| `--ink` | `#18271D` | text | 13.7:1 |
+| `--ink-soft` | `#48564A` | secondary text | 6.8:1 |
+| `--accent` | `#2F6043` | actions, links, selected words | 6.4:1 |
+| `--control-border` | `#606A55` | control outlines | 5.0:1 |
+| `--rule` | `#D4CAB2` | decorative hairlines | n/a |
+| warning | `#FBF1DC` / `#4E3300` | real warnings only | n/a |
+
+The drawing examples stay blue (`#1F4FD1`) because participants must draw in blue.
+
+No gradients, glow, glass or shadows.
 
 ## Typography
-Newsreader (display, variable) with Source Sans 3 (text, variable), both self-hosted from npm (`@fontsource-variable`), so no third-party font request and no data leaves the page. Base size 18 px (`html{font-size:112.5%}`, everything in rem so browser zoom and OS text size work). Line height 1.65, measure about 38 rem, weights 400/500/600.
+Apfel Grotezk by Collletttivo (SIL OFL, self-hosted from `frontend/src/assets/fonts/`): 400 body, 500 headlines, 700 emphasis. Geist Mono for technical labels, numbers and metadata. Headline tracking -0.03em. No third-party font requests.
 
-## Components
-- Buttons: 48 px minimum (56 px for primary), 2 px border, 3 px radius, labelled with words. Quiet variant is outlined.
-- Disclosure: button with `aria-expanded`, `+`/`-` marker; height tween only when motion is allowed.
-- Filter chips (resources): real `<button aria-pressed>`.
-- Notices: left rule plus a tinted block; the amber version is reserved for warnings.
-- No cards-with-icons grids. Lists are ruled rows; diagrams are original line SVGs.
+## Homepage
+Hero, understanding Parkinson's, the two signals, the seven-stage assessment explanation, models and methods, support, invitation, animated closing and footer. Each section has its own composition.
 
-## Motion (five purposeful moments, all off under `prefers-reduced-motion`)
-1. Hero line draws once. 2. Step-to-step fade and 10 px rise. 3. Large countdown number. 4. Live microphone oscilloscope (real samples). 5. Smooth expansion of research details.
+## Motion
+| Moment | What moves | Why |
+|---|---|---|
+| Hero canvas | grid, waveform, drawn wave, 13 measurements, pixels, two models, output | shows the pipeline; replayable; says the voice branch is not used |
+| Assessment explanation | the same 49 marks are rearranged at each of seven stages | one object can be followed from microphone to result |
+| Companion "Ripple" | hops between perches on the homepage | optional; on/off button; wide screens only; never during the assessment |
+| Closing | the two traces settle into the mark | end of the page |
+| Assessment | countdown number and the live microphone trace from real samples | information, not decoration |
 
-## User experience
-- Pages: Home, Assessment, Understanding Parkinson's, Symptoms, Diagnosis, Treatment, Resources (filterable), Research, Privacy.
-- Assessment: Introduction and consent, Voice, Hand movement, Review, Analysis, Results. Browser Back moves one step. Each step has one primary action; either assessment can be skipped.
-- Voice (v2): the instruction "Take a comfortable breath before the countdown ends. As soon as recording begins, immediately start saying 'ahhh' and continue at a comfortable, steady pitch until the recording stops." appears in the preparation and countdown screens. Otherwise unchanged: "Prepare microphone" (permission only after the click), mic-ready meter, "Begin recording", 3-2-1 countdown, recording begins in the same tick as the final number, 10 s counter + progress + waveform, automatic stop, playback, Record again / Continue.
-- Drawing (v2): a prominent notice for plain white paper and a blue colored pencil or crayon; "What you will need"; the six drawing steps beside a blue-on-white reference; seven photography requirements; "Take a photo" (camera) or choose a photo / PNG / JPEG / PDF; the 4 MB limit explained; large photos shrunk in the browser with colours kept; preview of exactly what is analysed, optional margin trim, rotate / page select / replace; a three-item confirmation (white paper, blue pencil or crayon, whole drawing visible) before "Use this drawing".
-- Results (v2): three outputs (voice, hand movement, combined 40/60), the unusual-measurement warning, and the statement that the combination was only tested on different people paired at random. Calm headline per assessment in the specified cautious wording, uncertainty stated, raw scores only inside "Research details" and labelled uncalibrated, never a combined score, next steps, download or print summary.
+Scrolling is native: nothing is pinned or hijacked. Everything is rendered complete first, so with reduced motion, or if the animation library fails, the page is static and readable.
+
+## Results
+One result: the final output of the existing pipeline, labelled "Experimental assessment result", with one sentence saying the current configuration relies on drawing classification, what it means, how sure it is, what to do next, resources and restart. Voice alone gives "No assessment result" because the saved voice weight is 0. Scores, weights and methods are on the Research page. The server still returns both independent outputs.
 
 ## Reference drawing
-The first version was a smooth sine curve. After the dataset's real wave drawings were inspected (`reports/wave_dataset_samples.png`) it was redrawn: one continuous line sweeping back and forth in five rounded passes, which is what the training task looks like. In v2 it is drawn in blue (`#1f4fd1`) on white to match the required capture protocol; the shape was re-checked against the dataset and kept. It is an original, evenly drawn illustration, not a patient's drawing.
+One continuous blue (`#1f4fd1`) line on white sweeping back and forth in rounded passes, matching the training task. It is an original illustration, not a patient's drawing.
