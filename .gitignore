@@ -41,3 +41,31 @@ Thumbs.db
 experiments/voice-retraining/results/external_scores.csv
 # Large synthetic test files; regenerate with tests/trials/make_fixtures.py
 reports/trial-data/fixtures/
+
+# ---- Private material: never commit, upload, or bake into an image
+SCIENCE-FAIR
+SCIENCE-FAIR-PARTNER-PACKAGE*
+STILLWELL-PARTNER-PACKAGE*
+SUBMISSION
+EMAIL-TO-PARTNER.md
+MESSAGE-TO-PARTNER.md
+tests/trials/build_message.py
+tests/trials/message_template.md
+tests/trials/build_submission_docx.py
+tests/trials/make_submission_figures.py
+backups
+**/external-data
+experiments/voice-retraining/external-data
+experiments/voice-retraining/results/external_scores.csv
+*.zip
+.env
+.env.*
+!.env.example
+kaggle.json
+.kaggle
+*.pem
+*.key
+.claude
+.vercel
+sustained-ahhh*
+IMG_[0-9]*.jp*g
