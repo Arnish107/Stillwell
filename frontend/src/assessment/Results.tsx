@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Download, Printer } from 'lucide-react'
-import { CONFIG_NOTE, HEADLINE, primaryResult, RESULT_LABEL } from './interpret'
+import { CONFIG_NOTE, formatScore, HEADLINE, primaryResult, RESULT_LABEL, SCORE_LABEL, SCORE_NOTE } from './interpret'
 import { buildSummary } from './summary'
 import { useAssessment } from './state'
 import type { StepProps } from './AssessmentPage'
@@ -33,7 +33,14 @@ export default function Results({ go }: StepProps) {
       <p className="label">{date.toLocaleDateString(undefined, { dateStyle: 'long' })}</p>
 
       <div className="mt-5 border-t-2 border-ink pb-10 pt-8">
-        <h1 id="step-heading" tabIndex={-1} className="max-w-[18ch] text-[clamp(2.5rem,5vw+0.5rem,4.75rem)] outline-none">
+        {p && (
+          <div className="mb-8" data-testid="score-block">
+            <p className="label">{SCORE_LABEL[p.scoreKind]}</p>
+            <p className="mt-1 font-display text-[clamp(4.5rem,13vw,10rem)] font-medium leading-none tracking-tight" data-testid="fused-score">{formatScore(p.score)}</p>
+            <p className="mt-3 max-w-[52ch] text-[.95rem] text-soft" data-testid="score-note">{SCORE_NOTE}</p>
+          </div>
+        )}
+        <h1 id="step-heading" tabIndex={-1} className={p ? 'max-w-[22ch] text-[clamp(1.75rem,2.6vw+0.75rem,2.9rem)] outline-none' : 'max-w-[18ch] text-[clamp(2.5rem,5vw+0.5rem,4.75rem)] outline-none'}>
           {p ? HEADLINE[p.classification] : 'No assessment result.'}
         </h1>
         {p

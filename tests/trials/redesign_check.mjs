@@ -140,7 +140,22 @@ async function checkResult(page, data, label, basis) {
   const body = await page.locator('main').innerText()
   if (basis) check(`${label}: short disclaimer shown`, (await page.getByTestId('disclaimer').textContent()).includes('not a medical diagnosis'))
   if (basis) check(`${label}: only one result block (no repeated sections)`, (await page.locator('main h2').count()) === 0)
-  check(`${label}: no score tables or weights`, !/\b0\.\d+\b|\d ?%|Combined score|[Ww]eight|81 short|Research details|Based on your/.test(body))
+  if (basis) {
+    const expectedPct = (source.scores.parkinson_associated * 100).toFixed(2) + '%'   // the server's own number x 100, two decimals
+    const shown = (await page.getByTestId('fused-score').textContent()).trim()
+    check(`${label}: displayed percentage equals the backend score x 100`, shown === expectedPct, `${shown} / ${expectedPct} (backend ${source.scores.parkinson_associated})`)
+    const box = await page.getByTestId('fused-score').boundingBox()
+    const vp = page.viewportSize()
+    check(`${label}: percentage is fully visible in the viewport width`, !!box && box.x >= 0 && box.x + box.width <= vp.width, JSON.stringify(box))
+    const fontPx = await page.getByTestId('fused-score').evaluate((e) => parseFloat(getComputedStyle(e).fontSize))
+    const headPx = await page.locator('#step-heading').evaluate((e) => parseFloat(getComputedStyle(e).fontSize))
+    check(`${label}: percentage is large (${fontPx.toFixed(0)}px) and larger than the headline (${headPx.toFixed(0)}px)`, fontPx >= 64 && fontPx > headPx)
+    check(`${label}: score label`, (await page.getByTestId('score-block').locator('.label').textContent()) === (data.fused ? 'Fused Model Score' : 'Model Score'))
+    check(`${label}: not presented as a clinical probability`, (await page.getByTestId('score-note').textContent()).includes('not a clinically validated probability'))
+  }
+  const pcts = (body.match(/\d+(\.\d+)? ?%/g) ?? []).length
+  check(`${label}: exactly one percentage on the page (no voice/drawing percentages)`, basis ? pcts === 1 : pcts === 0, String(pcts))
+  check(`${label}: no weights or score tables`, !/Combined score|[Ww]eight|81 short|Research details|Based on your/.test(body))
 }
 
 async function flows(browser, engine, view) {

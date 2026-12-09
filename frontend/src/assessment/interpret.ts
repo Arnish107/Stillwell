@@ -3,7 +3,24 @@ import type { AnalysisResult, Classification, FusionInfo } from '../lib/types'
 /** Which inputs produced the one result shown to the participant. */
 export type Basis = 'drawing' | 'voice' | 'both'
 
-export interface Primary { classification: Classification; basis: Basis }
+export interface Primary {
+  classification: Classification
+  basis: Basis
+  /** The server's own number for the Parkinson's-associated class, as returned (0 to 1). Never recomputed here. */
+  score: number
+  /** 'fused': the server's weighted late-fusion output (both inputs analysed). 'model': a drawing-only run, where no fusion exists. */
+  scoreKind: 'fused' | 'model'
+}
+
+/** Server score (0 to 1; already a percentage if above 1) shown as a percentage with two decimals. */
+export function formatScore(score: number): string {
+  const pct = score <= 1 ? score * 100 : score
+  return pct.toFixed(2) + '%'
+}
+
+export const SCORE_LABEL = { fused: 'Fused Model Score', model: 'Model Score' } as const
+export const SCORE_NOTE = "Experimental model output for the Parkinson's-associated group. It is not a clinically validated probability of having Parkinson's disease."
+
 
 /**
  * Chooses the single result to show. It never computes or changes a score: it only picks among outputs the server returned.
@@ -14,10 +31,10 @@ export interface Primary { classification: Classification; basis: Basis }
 export function primaryResult(a: AnalysisResult, fusion: FusionInfo | null): Primary | null {
   if (a.fused) {
     const basis: Basis = a.fused.voice_weight === 0 ? 'drawing' : a.fused.voice_weight === 1 ? 'voice' : 'both'
-    return { classification: a.fused.classification, basis }
+    return { classification: a.fused.classification, basis, score: a.fused.scores.parkinson_associated, scoreKind: 'fused' }
   }
-  if (a.wave && fusion?.wave_weight !== 0) return { classification: a.wave.classification, basis: 'drawing' }
-  if (a.voice && fusion && fusion.voice_weight > 0) return { classification: a.voice.classification, basis: 'voice' }
+  if (a.wave && fusion?.wave_weight !== 0) return { classification: a.wave.classification, basis: 'drawing', score: a.wave.scores.parkinson_associated, scoreKind: 'model' }
+  if (a.voice && fusion && fusion.voice_weight > 0) return { classification: a.voice.classification, basis: 'voice', score: a.voice.scores.parkinson_associated, scoreKind: 'model' }
   return null
 }
 
