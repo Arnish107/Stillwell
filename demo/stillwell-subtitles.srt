@@ -1,0 +1,43 @@
+1
+00:00:00,350 --> 00:00:02,830
+Introducing Stillwell, an accessible machine learning
+
+2
+00:00:02,850 --> 00:00:05,725
+research platform for Parkinson’s disease classification.
+
+3
+00:00:07,650 --> 00:00:10,115
+The assessment begins with a sustained vowel recording,
+
+4
+00:00:10,225 --> 00:00:12,163
+followed by uploading a hand-drawn wave.
+
+5
+00:00:14,950 --> 00:00:17,624
+Stillwell processes these inputs through its classification
+
+6
+00:00:17,644 --> 00:00:20,529
+pipeline and displays an experimental assessment result.
+
+7
+00:00:21,150 --> 00:00:23,285
+Designed with accessibility and affordability in
+
+8
+00:00:23,305 --> 00:00:25,893
+mind, Stillwell explores non-invasive approaches
+
+9
+00:00:25,913 --> 00:00:27,107
+to preliminary screening.
+
+10
+00:00:27,550 --> 00:00:28,981
+It is a research prototype,
+
+11
+00:00:29,005 --> 00:00:30,468
+not a medical diagnosis.

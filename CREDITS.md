@@ -2,7 +2,7 @@
 
 ## Data
 - **Oxford Parkinson's Disease Detection Dataset** (Little MA, McSharry PE, Roberts SJ, Costello DAE, Moroz IM, 2007), via the UCI Machine Learning Repository. Licence: CC BY 4.0. Used for the voice model (file in `data/parkinsons.data`). The original script used the Kaggle copy `imkrkannan/parkinsons`.
-- **Parkinson YOLO dataset** by `cornelioac` on Kaggle (wave and spiral drawings). Downloaded once for training (wave drawings only; 1,734 images used). Its licence was not checked: confirm it on Kaggle before redistributing `models/wave_model.keras`, which is derived from it.
+- **Parkinson YOLO dataset** by `cornelioac` on Kaggle (wave and spiral drawings). Downloaded once for training (wave drawings only; 1,734 images used). Licence: **CC BY 4.0** (checked on the dataset's Kaggle page on 2026-12-09), so `models/wave_model.keras`, which is derived from it, may be redistributed with this attribution. The dataset images themselves are not included in this repository.
 
 ## The notebook
 The voice model, drawing model, feature extraction and fusion are ported from `parkinson-s-fusion (7).ipynb`, supplied by the project owner. It is kept unmodified in `reference/`.

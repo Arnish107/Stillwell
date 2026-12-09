@@ -1,0 +1,134 @@
+{
+ "case1": {
+  "errors": {
+   "voice": null,
+   "wave": null
+  },
+  "fused": {
+   "classification": "parkinson_associated",
+   "scores": {
+    "comparison_class": 0.4233,
+    "parkinson_associated": 0.5767
+   },
+   "voice_weight": 0.0,
+   "wave_weight": 1.0
+  },
+  "model": {
+   "model_id": "stillwell-fusion",
+   "version": "3.0.0"
+  },
+  "voice": {
+   "features": {
+    "HNR": 24.16903421477071,
+    "Jitter:DDP": 0.004857294014400033,
+    "MDVP:APQ": 0.020030856008568573,
+    "MDVP:Jitter(%)": 0.003301220397737278,
+    "MDVP:Jitter(Abs)": 2.1988952895814833e-05,
+    "MDVP:PPQ": 0.0024919508262066675,
+    "MDVP:RAP": 0.0016190980048000109,
+    "MDVP:Shimmer": 0.021405743641456865,
+    "MDVP:Shimmer(dB)": 0.186354118029394,
+    "NHR": 0.003829098854521466,
+    "Shimmer:APQ3": 0.012588691102050019,
+    "Shimmer:APQ5": 0.018231483612628628,
+    "Shimmer:DDA": 0.037766073306150054
+   },
+   "scores": {
+    "comparison_class": 0.5245,
+    "parkinson_associated": 0.4755
+   }
+  },
+  "wave": {
+   "comparison_class": 0.4233,
+   "parkinson_associated": 0.5767
+  }
+ },
+ "case2": {
+  "errors": {
+   "voice": null,
+   "wave": null
+  },
+  "fused": {
+   "classification": "comparison_class",
+   "scores": {
+    "comparison_class": 0.983,
+    "parkinson_associated": 0.017
+   },
+   "voice_weight": 0.0,
+   "wave_weight": 1.0
+  },
+  "model": {
+   "model_id": "stillwell-fusion",
+   "version": "3.0.0"
+  },
+  "voice": {
+   "features": {
+    "HNR": 18.872455935547634,
+    "Jitter:DDP": 0.011129621850229792,
+    "MDVP:APQ": 0.01963705235291201,
+    "MDVP:Jitter(%)": 0.007175638347634571,
+    "MDVP:Jitter(Abs)": 4.768058912501413e-05,
+    "MDVP:PPQ": 0.0032688403245916446,
+    "MDVP:RAP": 0.003709873950076597,
+    "MDVP:Shimmer": 0.029742685474400836,
+    "MDVP:Shimmer(dB)": 0.2597566352567141,
+    "NHR": 0.012964459234043973,
+    "Shimmer:APQ3": 0.01690191664505364,
+    "Shimmer:APQ5": 0.017296440927535614,
+    "Shimmer:DDA": 0.050705749935160915
+   },
+   "scores": {
+    "comparison_class": 0.3196,
+    "parkinson_associated": 0.6804
+   }
+  },
+  "wave": {
+   "comparison_class": 0.983,
+   "parkinson_associated": 0.017
+  }
+ },
+ "case3": {
+  "errors": {
+   "voice": null,
+   "wave": null
+  },
+  "fused": {
+   "classification": "comparison_class",
+   "scores": {
+    "comparison_class": 0.9862,
+    "parkinson_associated": 0.0138
+   },
+   "voice_weight": 0.0,
+   "wave_weight": 1.0
+  },
+  "model": {
+   "model_id": "stillwell-fusion",
+   "version": "3.0.0"
+  },
+  "voice": {
+   "features": {
+    "HNR": 23.16607383063023,
+    "Jitter:DDP": 0.008830498140999718,
+    "MDVP:APQ": 0.02133990573540227,
+    "MDVP:Jitter(%)": 0.005018199183617316,
+    "MDVP:Jitter(Abs)": 3.3357724586997125e-05,
+    "MDVP:PPQ": 0.002839578131842825,
+    "MDVP:RAP": 0.0029434993803332393,
+    "MDVP:Shimmer": 0.02506827631637479,
+    "MDVP:Shimmer(dB)": 0.2188953521481201,
+    "NHR": 0.004823836917771258,
+    "Shimmer:APQ3": 0.01291167326473675,
+    "Shimmer:APQ5": 0.019961997554732398,
+    "Shimmer:DDA": 0.03873501979421025
+   },
+   "scores": {
+    "comparison_class": 0.4179,
+    "parkinson_associated": 0.5821
+   }
+  },
+  "wave": {
+   "comparison_class": 0.9862,
+   "parkinson_associated": 0.0138
+  }
+ }
+}

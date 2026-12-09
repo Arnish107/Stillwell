@@ -15,3 +15,35 @@ kaggle.json
 
 # Downloaded third-party voice recordings: never upload or commit
 experiments/voice-retraining/external-data
+
+# ---- added for the GitHub release
+# Environment and credentials (a placeholder file, .env.example, is committed instead)
+!.env.example
+*.pem
+*.key
+.kaggle/
+# Third-party recordings and anything a person submitted
+experiments/voice-retraining/external-data/
+**/external-data/
+# Superseded model versions and duplicate package copies (kept locally, not published)
+backups/
+STILLWELL-PARTNER-PACKAGE/
+SCIENCE-FAIR-PARTNER-PACKAGE/
+*.zip
+# Messages written to a named person
+EMAIL-TO-PARTNER.md
+MESSAGE-TO-PARTNER.md
+# Build output and caches
+*.tsbuildinfo
+video/node_modules/
+video/build/
+video/__pycache__/
+.vercel/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Per-participant rows from a third-party dataset (IDs, age, sex): aggregate results are published, these are not
+experiments/voice-retraining/results/external_scores.csv
+# Large synthetic test files; regenerate with tests/trials/make_fixtures.py
+SCIENCE-FAIR/trial-data/fixtures/

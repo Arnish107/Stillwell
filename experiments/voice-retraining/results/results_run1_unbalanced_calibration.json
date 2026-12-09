@@ -1,0 +1,258 @@
+{
+  "diagnosis": {
+    "validation_people": {
+      "phon_R01_S13": {
+        "true": 0,
+        "recordings": 6,
+        "predicted_PD": 1,
+        "mean_PD_score": 0.45
+      },
+      "phon_R01_S44": {
+        "true": 1,
+        "recordings": 6,
+        "predicted_PD": 1,
+        "mean_PD_score": 0.395
+      },
+      "phon_R01_S08": {
+        "true": 1,
+        "recordings": 6,
+        "predicted_PD": 0,
+        "mean_PD_score": 0.327
+      }
+    },
+    "feature_pairs_abs_r_over_0.9": 22.0,
+    "feature_pairs_total": 78,
+    "components_for_95pct_variance": 3,
+    "DDP_over_RAP_median": 3.0,
+    "DDA_over_APQ3_median": 3.0,
+    "app_NHR_over_dataset_NHR_median": 0.5969717359069726,
+    "person_level_AUC_by_feature": {
+      "MDVP:Jitter(%)": 0.776,
+      "MDVP:Jitter(Abs)": 0.81,
+      "MDVP:RAP": 0.812,
+      "MDVP:PPQ": 0.807,
+      "Jitter:DDP": 0.812,
+      "MDVP:Shimmer": 0.828,
+      "MDVP:Shimmer(dB)": 0.839,
+      "Shimmer:APQ3": 0.792,
+      "Shimmer:APQ5": 0.812,
+      "MDVP:APQ": 0.875,
+      "Shimmer:DDA": 0.792,
+      "NHR": 0.786,
+      "HNR": 0.255
+    },
+    "share_of_variance_between_people": {
+      "MDVP:Jitter(%)": 0.84,
+      "MDVP:Jitter(Abs)": 0.86,
+      "MDVP:RAP": 0.84,
+      "MDVP:PPQ": 0.85,
+      "Jitter:DDP": 0.84,
+      "MDVP:Shimmer": 0.85,
+      "MDVP:Shimmer(dB)": 0.84,
+      "Shimmer:APQ3": 0.85,
+      "Shimmer:APQ5": 0.86,
+      "MDVP:APQ": 0.86,
+      "Shimmer:DDA": 0.85,
+      "NHR": 0.88,
+      "HNR": 0.9
+    }
+  },
+  "selection": {
+    "selected": "SVM (linear)",
+    "gain_over_current": 0.001953602006639005,
+    "gain_ci95": [
+      -0.0258456428836863,
+      0.034336352657004826
+    ],
+    "procedure_balanced_accuracy": 0.7133547008547009,
+    "families_picked": {
+      "Logistic regression (tuned)": 28,
+      "SVM (linear)": 10,
+      "SVM (RBF)": 10,
+      "Random forest": 1,
+      "XGBoost": 1
+    },
+    "permutation": {
+      "real": 0.7232905982905984,
+      "null_mean": 0.496090664542077,
+      "p": 0.04477611940298507,
+      "n": 200
+    },
+    "majority_accuracy_dev": 0.7647058823529411
+  },
+  "exploratory_f0": {
+    "balanced_accuracy": 0.697008547008547,
+    "sd": 0.02743875960255046
+  },
+  "final_params": {
+    "clf__C": "0.003",
+    "clf__class_weight": "balanced",
+    "cols__name": "all13",
+    "inner_cv_balanced_accuracy": 0.7266
+  },
+  "test": {
+    "current_deployed": {
+      "accuracy": 0.7380952380952381,
+      "balanced_accuracy": 0.7916666666666666,
+      "sensitivity": 0.6666666666666666,
+      "specificity": 0.9166666666666666,
+      "precision": 0.9523809523809523,
+      "f1": 0.7843137254901961,
+      "roc_auc": 0.8777777777777778,
+      "confusion_matrix": [
+        [
+          11,
+          1
+        ],
+        [
+          10,
+          20
+        ]
+      ],
+      "people_correct_by_majority_vote": "5 of 7"
+    },
+    "selected": {
+      "accuracy": 0.6428571428571429,
+      "balanced_accuracy": 0.725,
+      "sensitivity": 0.5333333333333333,
+      "specificity": 0.9166666666666666,
+      "precision": 0.9411764705882353,
+      "f1": 0.6808510638297872,
+      "roc_auc": 0.8472222222222222,
+      "confusion_matrix": [
+        [
+          11,
+          1
+        ],
+        [
+          14,
+          16
+        ]
+      ],
+      "people_correct_by_majority_vote": "4 of 7"
+    },
+    "majority_class_accuracy": 0.7142857142857143,
+    "warning": "The 7-person test set was inspected in earlier project versions; this is not an unbiased holdout."
+  },
+  "fusion": {
+    "current": {
+      "voice_model": "Current model (LR, C=0.03)",
+      "chosen_voice_weight": 0.25,
+      "validation_accuracy_at_choice": 0.9651699346405229,
+      "validation_accuracy_drawing_only": 0.9623071895424836,
+      "validation_accuracy_voice_only": 0.7013071895424837,
+      "gain_over_drawing_only_pp": 0.2862745098039299,
+      "repeats_where_a_nonzero_weight_beats_drawing_only": 10,
+      "balanced_accuracy_choice_weight": 0.3,
+      "near_duplicate_free_choice": 0.0,
+      "near_duplicate_free_drawing_images": 65,
+      "near_duplicate_free_gain_pp": 0.0,
+      "accuracy_by_weight": {
+        "0.00": 0.9623,
+        "0.05": 0.9619,
+        "0.10": 0.9614,
+        "0.15": 0.9614,
+        "0.20": 0.9641,
+        "0.25": 0.9652,
+        "0.30": 0.965,
+        "0.35": 0.9642,
+        "0.40": 0.9616,
+        "0.45": 0.9571,
+        "0.50": 0.951,
+        "0.55": 0.9356,
+        "0.60": 0.9067,
+        "0.65": 0.8669,
+        "0.70": 0.8324,
+        "0.75": 0.8054,
+        "0.80": 0.7812,
+        "0.85": 0.7671,
+        "0.90": 0.7434,
+        "0.95": 0.7234,
+        "1.00": 0.7013
+      },
+      "simulated_test": {
+        "voice": {
+          "accuracy": 0.7380952380952381,
+          "balanced_accuracy": 0.7916666666666666,
+          "sensitivity": 0.6666666666666666,
+          "specificity": 0.9166666666666666
+        },
+        "drawing": {
+          "accuracy": 0.9541666666666667,
+          "balanced_accuracy": 0.9472916666666666,
+          "sensitivity": 0.9633333333333334,
+          "specificity": 0.93125
+        },
+        "fused": {
+          "accuracy": 0.9626190476190476,
+          "balanced_accuracy": 0.9602083333333333,
+          "sensitivity": 0.9658333333333333,
+          "specificity": 0.9545833333333333
+        },
+        "pairs": 8400,
+        "unique_recordings": 42,
+        "unique_drawings": 174
+      }
+    },
+    "selected": {
+      "voice_model": "SVM (linear)",
+      "chosen_voice_weight": 0.4,
+      "validation_accuracy_at_choice": 0.973516339869281,
+      "validation_accuracy_drawing_only": 0.9623071895424836,
+      "validation_accuracy_voice_only": 0.7411764705882353,
+      "gain_over_drawing_only_pp": 1.1209150326797368,
+      "repeats_where_a_nonzero_weight_beats_drawing_only": 10,
+      "balanced_accuracy_choice_weight": 0.3,
+      "near_duplicate_free_choice": 0.4,
+      "near_duplicate_free_drawing_images": 65,
+      "near_duplicate_free_gain_pp": 1.9424836601307227,
+      "accuracy_by_weight": {
+        "0.00": 0.9623,
+        "0.05": 0.9613,
+        "0.10": 0.9602,
+        "0.15": 0.9615,
+        "0.20": 0.9688,
+        "0.25": 0.971,
+        "0.30": 0.972,
+        "0.35": 0.973,
+        "0.40": 0.9735,
+        "0.45": 0.9716,
+        "0.50": 0.964,
+        "0.55": 0.9417,
+        "0.60": 0.9227,
+        "0.65": 0.8947,
+        "0.70": 0.8533,
+        "0.75": 0.8145,
+        "0.80": 0.7908,
+        "0.85": 0.7743,
+        "0.90": 0.7647,
+        "0.95": 0.7557,
+        "1.00": 0.7412
+      },
+      "simulated_test": {
+        "voice": {
+          "accuracy": 0.7380952380952381,
+          "balanced_accuracy": 0.5416666666666666,
+          "sensitivity": 1.0,
+          "specificity": 0.08333333333333333
+        },
+        "drawing": {
+          "accuracy": 0.9541666666666667,
+          "balanced_accuracy": 0.9472916666666666,
+          "sensitivity": 0.9633333333333334,
+          "specificity": 0.93125
+        },
+        "fused": {
+          "accuracy": 0.9623809523809523,
+          "balanced_accuracy": 0.9446666666666667,
+          "sensitivity": 0.986,
+          "specificity": 0.9033333333333333
+        },
+        "pairs": 8400,
+        "unique_recordings": 42,
+        "unique_drawings": 174
+      }
+    },
+    "evaluation_type": "SIMULATED class-matched pairs. Voice and drawing come from different people, so real complementarity cannot be measured."
+  }
+}

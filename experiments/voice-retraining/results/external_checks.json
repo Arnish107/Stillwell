@@ -1,0 +1,35 @@
+{
+  "labels_match_zip_folders": true,
+  "max_gap_vs_app_voice_scores": 2.220446049250313e-16,
+  "exploratory_auc_without_mp3_step": 0.42621951219512194,
+  "exploratory_single_measure_auc_steadiest_window": {
+    "MDVP:Jitter(%)": 0.407,
+    "MDVP:Jitter(Abs)": 0.351,
+    "MDVP:RAP": 0.416,
+    "MDVP:PPQ": 0.426,
+    "Jitter:DDP": 0.416,
+    "MDVP:Shimmer": 0.452,
+    "MDVP:Shimmer(dB)": 0.453,
+    "Shimmer:APQ3": 0.463,
+    "Shimmer:APQ5": 0.441,
+    "MDVP:APQ": 0.522,
+    "Shimmer:DDA": 0.463,
+    "NHR": 0.433,
+    "HNR": 0.433
+  },
+  "same_measures_in_training_data": {
+    "MDVP:Jitter(%)": 0.778,
+    "MDVP:Jitter(Abs)": 0.789,
+    "MDVP:RAP": 0.777,
+    "MDVP:PPQ": 0.787,
+    "Jitter:DDP": 0.777,
+    "MDVP:Shimmer": 0.783,
+    "MDVP:Shimmer(dB)": 0.785,
+    "Shimmer:APQ3": 0.755,
+    "Shimmer:APQ5": 0.77,
+    "MDVP:APQ": 0.826,
+    "Shimmer:DDA": 0.755,
+    "NHR": 0.773,
+    "HNR": 0.738
+  }
+}

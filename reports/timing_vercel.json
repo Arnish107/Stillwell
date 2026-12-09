@@ -1,0 +1,34 @@
+{
+  "both": {
+    "n": 5,
+    "median_s": 7.36,
+    "max_s": 7.87,
+    "min_s": 7.22
+  },
+  "voice_only": {
+    "n": 0,
+    "median_s": null,
+    "max_s": null,
+    "min_s": null
+  },
+  "drawing_only": {
+    "n": 0,
+    "median_s": null,
+    "max_s": null,
+    "min_s": null
+  },
+  "server_voice_s": {
+    "n": 5,
+    "median_s": 6.28,
+    "max_s": 6.58,
+    "min_s": 6.23
+  },
+  "server_wave_s": {
+    "n": 5,
+    "median_s": 0.37,
+    "max_s": 0.58,
+    "min_s": 0.34
+  },
+  "machine": "Vercel preview v2.1 (Beta container runtime, Hobby plan, region iad1; Vercel documents 1 vCPU / 2 GB for Hobby), measured through `vercel curl` from the PC, so includes network",
+  "target_s": 30
+}

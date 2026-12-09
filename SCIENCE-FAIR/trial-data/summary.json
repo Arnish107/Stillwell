@@ -1,0 +1,93 @@
+{
+ "total": 176,
+ "pass": 174,
+ "fail": 1,
+ "not_testable": 1,
+ "groups": {
+  "Audio conversion": [
+   15,
+   0,
+   0
+  ],
+  "Image conversion": [
+   9,
+   0,
+   0
+  ],
+  "Independent inference": [
+   6,
+   0,
+   0
+  ],
+  "Multimodal inference": [
+   6,
+   0,
+   0
+  ],
+  "Invalid input": [
+   29,
+   1,
+   0
+  ],
+  "Oversized upload": [
+   3,
+   0,
+   0
+  ],
+  "Notebook parity": [
+   15,
+   0,
+   0
+  ],
+  "Processing time": [
+   30,
+   0,
+   0
+  ],
+  "Concurrent assessments": [
+   3,
+   0,
+   0
+  ],
+  "Temporary file deletion": [
+   2,
+   0,
+   1
+  ],
+  "Health": [
+   3,
+   0,
+   0
+  ],
+  "Browser: recording & countdown": [
+   18,
+   0,
+   0
+  ],
+  "Browser: full assessment": [
+   6,
+   0,
+   0
+  ],
+  "Browser: upload": [
+   8,
+   0,
+   0
+  ],
+  "Browser: responsiveness": [
+   8,
+   0,
+   0
+  ],
+  "Cold start": [
+   9,
+   0,
+   0
+  ],
+  "Deployment authentication": [
+   4,
+   0,
+   0
+  ]
+ }
+}

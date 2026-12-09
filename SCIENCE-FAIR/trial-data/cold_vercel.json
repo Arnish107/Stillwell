@@ -1,0 +1,23 @@
+[
+  {
+    "trial": 1,
+    "idle_before_s": 240,
+    "first_response_s": 6.98,
+    "models_ready_s": 14.02,
+    "note": "includes ~1-2 s of `vercel curl` CLI overhead per call"
+  },
+  {
+    "trial": 2,
+    "idle_before_s": 240,
+    "first_response_s": 5.64,
+    "models_ready_s": 12.73,
+    "note": "includes ~1-2 s of `vercel curl` CLI overhead per call"
+  },
+  {
+    "trial": 3,
+    "idle_before_s": 240,
+    "first_response_s": 5.61,
+    "models_ready_s": 12.56,
+    "note": "includes ~1-2 s of `vercel curl` CLI overhead per call"
+  }
+]

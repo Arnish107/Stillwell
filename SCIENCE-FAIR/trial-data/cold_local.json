@@ -1,0 +1,17 @@
+[
+  {
+    "trial": 1,
+    "server_accepting_requests_s": 1.61,
+    "models_ready_s": 5.39
+  },
+  {
+    "trial": 2,
+    "server_accepting_requests_s": 1.57,
+    "models_ready_s": 5.0
+  },
+  {
+    "trial": 3,
+    "server_accepting_requests_s": 1.57,
+    "models_ready_s": 5.02
+  }
+]

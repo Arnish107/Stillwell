@@ -1,0 +1,437 @@
+{
+  "n": 81,
+  "n_pd": 40,
+  "n_aged_50_plus": 55,
+  "n_aged_50_plus_pd": 37,
+  "extraction_errors": {
+    "steadiest_0.2s": [],
+    "middle_1s": [],
+    "middle_80pct": []
+  },
+  "age_sex_only": {
+    "cv_auc": 0.8496341463414634,
+    "cv_auc_sd": 0.005652672529183803,
+    "cv_auc_aged_50_plus": 0.7342342342342343
+  },
+  "A_deployed_app": {
+    "all": {
+      "roc_auc": 0.426829268292683,
+      "balanced_accuracy": 0.4213414634146342,
+      "sensitivity": 0.55,
+      "specificity": 0.29268292682926833,
+      "roc_auc_ci95": [
+        0.3030889259203151,
+        0.5585383721969088
+      ],
+      "balanced_accuracy_ci95": [
+        0.32006929046563193,
+        0.5284090909090908
+      ],
+      "sensitivity_ci95": [
+        0.39473684210526316,
+        0.7142857142857143
+      ],
+      "specificity_ci95": [
+        0.16216216216216217,
+        0.4358974358974359
+      ],
+      "n": 81,
+      "n_pd": 40,
+      "confusion_tn_fp_fn_tp": [
+        12,
+        29,
+        18,
+        22
+      ]
+    },
+    "aged_50_plus": {
+      "roc_auc": 0.3918918918918919,
+      "balanced_accuracy": 0.4091591591591592,
+      "sensitivity": 0.5405405405405406,
+      "specificity": 0.2777777777777778,
+      "roc_auc_ci95": [
+        0.22285714285714286,
+        0.56656346749226
+      ],
+      "balanced_accuracy_ci95": [
+        0.2787214479287651,
+        0.547301880368741
+      ],
+      "sensitivity_ci95": [
+        0.37770833333333337,
+        0.7058823529411765
+      ],
+      "specificity_ci95": [
+        0.0714285714285714,
+        0.5
+      ],
+      "n": 55,
+      "n_pd": 37,
+      "confusion_tn_fp_fn_tp": [
+        5,
+        13,
+        17,
+        20
+      ]
+    }
+  },
+  "A_candidate_svm_information_only": {
+    "all": {
+      "roc_auc": 0.41829268292682925,
+      "balanced_accuracy": 0.4451219512195122,
+      "sensitivity": 0.5,
+      "specificity": 0.3902439024390244,
+      "roc_auc_ci95": [
+        0.29536699653265563,
+        0.5481937457140837
+      ],
+      "balanced_accuracy_ci95": [
+        0.340539129361422,
+        0.5522073732718895
+      ],
+      "sensitivity_ci95": [
+        0.34997093023255815,
+        0.6666666666666666
+      ],
+      "specificity_ci95": [
+        0.2432432432432432,
+        0.5400135135135136
+      ],
+      "n": 81,
+      "n_pd": 40,
+      "confusion_tn_fp_fn_tp": [
+        16,
+        25,
+        20,
+        20
+      ]
+    },
+    "aged_50_plus": {
+      "roc_auc": 0.3978978978978979,
+      "balanced_accuracy": 0.4376876876876877,
+      "sensitivity": 0.4864864864864865,
+      "specificity": 0.38888888888888884,
+      "roc_auc_ci95": [
+        0.2291545542635659,
+        0.5714285714285714
+      ],
+      "balanced_accuracy_ci95": [
+        0.29551661573720406,
+        0.5835913312693499
+      ],
+      "sensitivity_ci95": [
+        0.32432432432432434,
+        0.655199353448276
+      ],
+      "specificity_ci95": [
+        0.1578947368421053,
+        0.6363636363636364
+      ],
+      "n": 55,
+      "n_pd": 37,
+      "confusion_tn_fp_fn_tp": [
+        7,
+        11,
+        19,
+        18
+      ]
+    }
+  },
+  "B1_deployed_model_by_rule": {
+    "steadiest_0.2s": {
+      "all": {
+        "roc_auc": 0.426829268292683,
+        "balanced_accuracy": 0.4213414634146342,
+        "sensitivity": 0.55,
+        "specificity": 0.29268292682926833,
+        "roc_auc_ci95": [
+          0.3030889259203151,
+          0.5585383721969088
+        ],
+        "balanced_accuracy_ci95": [
+          0.32006929046563193,
+          0.5284090909090908
+        ],
+        "sensitivity_ci95": [
+          0.39473684210526316,
+          0.7142857142857143
+        ],
+        "specificity_ci95": [
+          0.16216216216216217,
+          0.4358974358974359
+        ],
+        "n": 81,
+        "n_pd": 40,
+        "confusion_tn_fp_fn_tp": [
+          12,
+          29,
+          18,
+          22
+        ]
+      },
+      "aged_50_plus": {
+        "roc_auc": 0.3918918918918919,
+        "balanced_accuracy": 0.4091591591591592,
+        "sensitivity": 0.5405405405405406,
+        "specificity": 0.2777777777777778,
+        "roc_auc_ci95": [
+          0.22285714285714286,
+          0.56656346749226
+        ],
+        "balanced_accuracy_ci95": [
+          0.2787214479287651,
+          0.547301880368741
+        ],
+        "sensitivity_ci95": [
+          0.37770833333333337,
+          0.7058823529411765
+        ],
+        "specificity_ci95": [
+          0.0714285714285714,
+          0.5
+        ],
+        "n": 55,
+        "n_pd": 37,
+        "confusion_tn_fp_fn_tp": [
+          5,
+          13,
+          17,
+          20
+        ]
+      }
+    },
+    "middle_1s": {
+      "all": {
+        "roc_auc": 0.49146341463414633,
+        "balanced_accuracy": 0.4625,
+        "sensitivity": 0.925,
+        "specificity": 0.0,
+        "roc_auc_ci95": [
+          0.3644634082134083,
+          0.6210309672199917
+        ],
+        "balanced_accuracy_ci95": [
+          0.4166666666666667,
+          0.5
+        ],
+        "sensitivity_ci95": [
+          0.8333333333333334,
+          1.0
+        ],
+        "specificity_ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 81,
+        "n_pd": 40,
+        "confusion_tn_fp_fn_tp": [
+          0,
+          41,
+          3,
+          37
+        ]
+      },
+      "aged_50_plus": {
+        "roc_auc": 0.4444444444444444,
+        "balanced_accuracy": 0.4594594594594595,
+        "sensitivity": 0.918918918918919,
+        "specificity": 0.0,
+        "roc_auc_ci95": [
+          0.2692192192192192,
+          0.6228771121351767
+        ],
+        "balanced_accuracy_ci95": [
+          0.41025641025641024,
+          0.5
+        ],
+        "sensitivity_ci95": [
+          0.8205128205128205,
+          1.0
+        ],
+        "specificity_ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 55,
+        "n_pd": 37,
+        "confusion_tn_fp_fn_tp": [
+          0,
+          18,
+          3,
+          34
+        ]
+      }
+    },
+    "middle_80pct": {
+      "all": {
+        "roc_auc": 0.4841463414634146,
+        "balanced_accuracy": 0.4875,
+        "sensitivity": 0.975,
+        "specificity": 0.0,
+        "roc_auc_ci95": [
+          0.36159474206349207,
+          0.6146386630532972
+        ],
+        "balanced_accuracy_ci95": [
+          0.4594594594594595,
+          0.5
+        ],
+        "sensitivity_ci95": [
+          0.918918918918919,
+          1.0
+        ],
+        "specificity_ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 81,
+        "n_pd": 40,
+        "confusion_tn_fp_fn_tp": [
+          0,
+          41,
+          1,
+          39
+        ]
+      },
+      "aged_50_plus": {
+        "roc_auc": 0.42942942942942947,
+        "balanced_accuracy": 0.4864864864864865,
+        "sensitivity": 0.972972972972973,
+        "specificity": 0.0,
+        "roc_auc_ci95": [
+          0.25158427700348435,
+          0.6121794871794872
+        ],
+        "balanced_accuracy_ci95": [
+          0.45588235294117646,
+          0.5
+        ],
+        "sensitivity_ci95": [
+          0.9117647058823529,
+          1.0
+        ],
+        "specificity_ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 55,
+        "n_pd": 37,
+        "confusion_tn_fp_fn_tp": [
+          0,
+          18,
+          1,
+          36
+        ]
+      }
+    }
+  },
+  "domain_shift": {
+    "steadiest_0.2s": {
+      "median_z": {
+        "MDVP:Jitter(%)": -0.98,
+        "MDVP:Jitter(Abs)": -1.01,
+        "MDVP:RAP": -0.94,
+        "MDVP:PPQ": -0.84,
+        "Jitter:DDP": -0.94,
+        "MDVP:Shimmer": 0.23,
+        "MDVP:Shimmer(dB)": 0.11,
+        "Shimmer:APQ3": 0.28,
+        "Shimmer:APQ5": 0.33,
+        "MDVP:APQ": 0.34,
+        "Shimmer:DDA": 0.28,
+        "NHR": -0.52,
+        "HNR": -0.11
+      },
+      "share_recordings_with_a_value_beyond_3sd": 0.0
+    },
+    "middle_1s": {
+      "median_z": {
+        "MDVP:Jitter(%)": -0.29,
+        "MDVP:Jitter(Abs)": -0.41,
+        "MDVP:RAP": -0.15,
+        "MDVP:PPQ": -0.2,
+        "Jitter:DDP": -0.15,
+        "MDVP:Shimmer": 1.26,
+        "MDVP:Shimmer(dB)": 1.15,
+        "Shimmer:APQ3": 1.21,
+        "Shimmer:APQ5": 1.38,
+        "MDVP:APQ": 1.29,
+        "Shimmer:DDA": 1.21,
+        "NHR": -0.16,
+        "HNR": -0.49
+      },
+      "share_recordings_with_a_value_beyond_3sd": 0.024691358024691357
+    },
+    "middle_80pct": {
+      "median_z": {
+        "MDVP:Jitter(%)": -0.32,
+        "MDVP:Jitter(Abs)": -0.36,
+        "MDVP:RAP": -0.18,
+        "MDVP:PPQ": -0.27,
+        "Jitter:DDP": -0.18,
+        "MDVP:Shimmer": 1.18,
+        "MDVP:Shimmer(dB)": 1.16,
+        "Shimmer:APQ3": 1.13,
+        "Shimmer:APQ5": 1.27,
+        "MDVP:APQ": 1.41,
+        "Shimmer:DDA": 1.13,
+        "NHR": -0.16,
+        "HNR": -0.48
+      },
+      "share_recordings_with_a_value_beyond_3sd": 0.012345679012345678
+    }
+  },
+  "training_share_with_a_value_beyond_3sd": 0.0,
+  "B2_retrained_on_external_audio": {
+    "development_n": 54,
+    "held_out_n": 27,
+    "development": {
+      "steadiest_0.2s": {
+        "cv_auc": 0.5703017832647463,
+        "cv_auc_sd": 0.029598733447016017
+      },
+      "middle_1s": {
+        "cv_auc": 0.4941015089163237,
+        "cv_auc_sd": 0.0648873169225194
+      },
+      "middle_80pct": {
+        "cv_auc": 0.5292181069958848,
+        "cv_auc_sd": 0.05021325661591796
+      }
+    },
+    "chosen_rule": "steadiest_0.2s",
+    "held_out": {
+      "steadiest_0.2s": {
+        "roc_auc": 0.5659340659340659,
+        "balanced_accuracy": 0.554945054945055,
+        "sensitivity": 0.5384615384615384,
+        "specificity": 0.5714285714285714,
+        "roc_auc_ci95": [
+          0.32940015479876156,
+          0.7833333333333333
+        ],
+        "balanced_accuracy_ci95": [
+          0.36531593406593404,
+          0.7417582417582418
+        ],
+        "sensitivity_ci95": [
+          0.2727272727272727,
+          0.8
+        ],
+        "specificity_ci95": [
+          0.30000000000000004,
+          0.8335526315789482
+        ],
+        "n": 27,
+        "n_pd": 13,
+        "confusion_tn_fp_fn_tp": [
+          8,
+          6,
+          6,
+          7
+        ]
+      }
+    },
+    "held_out_age_sex_only_auc": 0.8736263736263736
+  }
+}

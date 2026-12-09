@@ -1,0 +1,22 @@
+[
+ {
+  "input": "unauthenticated GET / on the preview URL",
+  "observed": "HTTP 302 redirect to vercel.com/sso-api (Vercel login)",
+  "pass": true
+ },
+ {
+  "input": "unauthenticated GET /api/health",
+  "observed": "HTTP 302 (login required)",
+  "pass": true
+ },
+ {
+  "input": "unauthenticated POST /api/analyze",
+  "observed": "HTTP 302 (login required); no analysis possible without signing in",
+  "pass": true
+ },
+ {
+  "input": "vercel inspect of the deployment",
+  "observed": "target preview (not production), status Ready",
+  "pass": true
+ }
+]
